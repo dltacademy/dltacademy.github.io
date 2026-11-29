@@ -450,7 +450,7 @@ console.log(link.href);
             "termos/index.html": "2026-11-27",
             "privacidade/index.html": "2026-11-27",
             "js/paid-reports.js": None,
-            "produtos/decisao-fria/index.html": "2026-11-26",
+            "produtos/decisao-fria/index.html": "2026-11-29",
             "produtos/carteira-aguenta/index.html": "2026-11-26",
             "produtos/mapa-do-seu-teto/index.html": "2026-11-27",
             "produtos/mapa-do-seu-teto-vsl/index.html": "2026-11-27",
@@ -838,6 +838,54 @@ console.log(JSON.stringify({{ estadoVazio, estadoIgual, estadoGap, bloqueouSubmi
         self.assertIn('"delegar-sem-olhar"', self.catalog)
         self.assertNotIn("—", self.catalog.split("const PAID_REPORTS")[1])
 
+
+    def test_paginas_de_video_do_decisao_fria(self):
+        """As páginas com a VSL do Decisão Fria seguem o molde das do Mapa: noindex, player próprio,
+        botão no preço, 3 botões de compra com UTM e a mesma garantia e promessa da página em texto."""
+        vsl = (self.root / "produtos/decisao-fria-vsl/index.html").read_text(encoding="utf-8")
+        hibrida = (self.root / "produtos/decisao-fria-video/index.html").read_text(encoding="utf-8")
+        for nome, html in (("vsl", vsl), ("hibrida", hibrida)):
+            with self.subTest(pagina=nome):
+                self.assertIn('content="noindex, follow"', html)
+                self.assertIn('data-video-src="https://video.dlt.academy/decisao-fria/', html)
+                self.assertRegex(html, r'data-cta-segundos="\d+"')
+                self.assertIn("/produtos/vsl/legenda-vsl-decisao-fria-a.vtt", html)
+                self.assertIn("/produtos/vsl-player.js", html)
+                self.assertIn("/produtos/meta-pixel.js", html)
+                self.assertIn('data-produto="decisao-fria"', html)
+                self.assertIn("Garantia da Cabeça Fria", html)
+                self.assertIn("Quero o relatório do meu caso", html)
+                self.assertNotIn("{{", html)
+                self.assertNotIn("DF-VSL", html)
+                self.assertNotIn("—", html)
+                self.assertNotIn("!", html.replace("<!DOCTYPE html>", "", 1))
+                self.assertNotIn(" style=", html)
+                self.assertNotRegex(html.lower(), r"\bcripto|bitcoin|exchange|corretora de cripto")
+                ctas = re.findall(r'<a[^>]*class="sp-cta"[^>]*>', html)
+                self.assertEqual(3, len(ctas))
+                for tag in ctas:
+                    href = re.search(r'href="([^"]+)"', tag)
+                    self.assertIsNotNone(href)
+                    self.assertRegex(href.group(1).replace("&amp;", "&"), UTM_CHECKOUT_RE)
+                    self.assertIn("/comprar/decisao-fria?", href.group(1))
+        # Na só-vídeo, todo botão espera o preço; na híbrida, a barra aparece também ao rolar.
+        self.assertIn("data-barra-fixa data-vsl-cta>", vsl)
+        self.assertIn("data-barra-fixa data-vsl-cta-leitura>", hibrida)
+        # A híbrida mantém a prova: casos em abas, prévias do PDF, origem e objeções.
+        for trecho in ("data-abas", "sp-pdf-preview", 'id="origem"', 'id="funciona-mesmo"'):
+            self.assertIn(trecho, hibrida)
+
+    def test_decisao_fria_sem_promessa_que_o_produto_nao_cumpre(self):
+        """O formulário pago cobre entrar, aumentar, alavancar e recuperar; não avalia vendas.
+        E o tempo de geração não é prometido em minutos fixos."""
+        home = (self.root / "index.html").read_text(encoding="utf-8")
+        termos = (self.root / "termos/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("sair de uma posição", home)
+        bloco_df = termos.split("<h3>Decisão Fria")[1].split("<h3>")[0]
+        self.assertNotIn("um ou dois minutos", bloco_df)
+        pagina = (self.root / "produtos/decisao-fria/index.html").read_text(encoding="utf-8")
+        self.assertIn("art. 49", pagina)
+        self.assertIn("casos de teste", pagina)
 
 if __name__ == "__main__":
     unittest.main()
