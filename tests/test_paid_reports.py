@@ -448,13 +448,13 @@ console.log(link.href);
         datas_por_arquivo = {
             "index.html": "2026-11-26",
             "termos/index.html": "2026-11-27",
-            "privacidade/index.html": "2026-11-27",
+            "privacidade/index.html": "2026-11-29",
             "js/paid-reports.js": None,
             "produtos/decisao-fria/index.html": "2026-11-29",
             "produtos/carteira-aguenta/index.html": "2026-11-26",
-            "produtos/mapa-do-seu-teto/index.html": "2026-11-27",
-            "produtos/mapa-do-seu-teto-vsl/index.html": "2026-11-27",
-            "produtos/mapa-do-seu-teto-video/index.html": "2026-11-27",
+            "produtos/mapa-do-seu-teto/index.html": "2026-11-29",
+            "produtos/mapa-do-seu-teto-vsl/index.html": "2026-11-29",
+            "produtos/mapa-do-seu-teto-video/index.html": "2026-11-29",
         }
         for rel, expected_date in datas_por_arquivo.items():
             with self.subTest(arquivo=rel):
@@ -463,9 +463,9 @@ console.log(link.href);
                 self.assertIn("Stripe", text)
                 if rel.endswith(".html") and expected_date:
                     self.assertIn(f'"dateModified": "{expected_date}"', text)
-        for legal in ("termos/index.html", "privacidade/index.html"):
+        for legal, data in (("termos/index.html", ("2026-11-27", "27 de novembro de 2026")), ("privacidade/index.html", ("2026-11-29", "29 de novembro de 2026"))):
             text = (self.root / legal).read_text(encoding="utf-8")
-            self.assertIn('<time datetime="2026-11-27">27 de novembro de 2026</time>', text)
+            self.assertIn(f'<time datetime="{data[0]}">{data[1]}</time>', text)
         for slug in ("decisao-fria", "carteira-aguenta", "mapa-do-seu-teto"):
             html = (self.root / f"produtos/{slug}/index.html").read_text(encoding="utf-8")
             with self.subTest(sales_page=slug):
