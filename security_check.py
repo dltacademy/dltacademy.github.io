@@ -16,7 +16,9 @@ import sys
 # 2026-11-19: no restante do portal, script, estilo, fonte e conexão vêm só do
 # próprio site. Apenas as páginas de oferta em produtos/*/index.html podem usar
 # a CSP explícita do Meta Pixel (sem unsafe-inline nem outros hosts).
-SECURITY_POLICY_VERSION = "2026-11-19"
+# 2026-11-29: as três páginas do Mapa do seu Teto também liberam o fetch do aviso
+# por e-mail ao Worker (relatorio.dlt.academy), e só elas.
+SECURITY_POLICY_VERSION = "2026-11-29"
 
 # Diretiva -> valor exato exigido. Valor exato, não "contém": um host de
 # terceiro somado a 'self' reprova.
@@ -43,6 +45,20 @@ SALES_PAGE_CSP = {
     # O VSL próprio: o .mp4 vem do bucket R2 com domínio próprio, sem player de terceiro.
     "media-src": "'self' https://video.dlt.academy",
 }
+
+# As três páginas do Mapa do seu Teto chamam o Worker do aviso por e-mail
+# (produtos/aviso.js): o mesmo conjunto das páginas de oferta, mais o host do Worker
+# em connect-src. Nenhuma outra página de oferta recebe esse host.
+PAGINAS_COM_AVISO = {"mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl"}
+SALES_PAGE_CSP_COM_AVISO = {
+    **SALES_PAGE_CSP,
+    "connect-src": "'self' https://relatorio.dlt.academy https://www.facebook.com https://connect.facebook.net",
+}
+
+
+def _is_aviso_page(path: Path, root: Path | None = None) -> bool:
+    parts = path.relative_to(root).parts if root is not None else path.parts[-3:]
+    return len(parts) == 3 and parts[0] == "produtos" and parts[1] in PAGINAS_COM_AVISO and parts[2] == "index.html"
 
 
 def _is_sales_page(path: Path, root: Path | None = None) -> bool:
@@ -145,6 +161,8 @@ def check_html(path: Path, root: Path | None = None) -> list[str]:
         parsed = parse_csp(parser.csp)
         allowed = _csp_matches(parsed, REQUIRED_CSP) or (
             _is_sales_page(path, root) and _csp_matches(parsed, SALES_PAGE_CSP)
+        ) or (
+            _is_aviso_page(path, root) and _csp_matches(parsed, SALES_PAGE_CSP_COM_AVISO)
         )
         if not allowed:
             errors.append(f"{path}: CSP incompleta ou com host de terceiro")

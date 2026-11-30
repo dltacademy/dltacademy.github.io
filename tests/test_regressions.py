@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from security_check import REQUIRED_CSP, SALES_PAGE_CSP, parse_csp  # noqa: E402
+from security_check import PAGINAS_COM_AVISO, REQUIRED_CSP, SALES_PAGE_CSP, SALES_PAGE_CSP_COM_AVISO, parse_csp  # noqa: E402
 
 SKIP_DIRS = {".git", "node_modules", "tests", "_site", "scripts"}
 SERVED_SUFFIXES = {".html", ".css", ".js", ".xml", ".txt", ".webmanifest"}
@@ -102,6 +102,9 @@ class PrivacyAndPublishingGuards(unittest.TestCase):
         for path in html_pages():
             rel = path.relative_to(ROOT)
             expected = SALES_PAGE_CSP if (len(rel.parts) == 3 and rel.parts[0] == "produtos" and rel.parts[2] == "index.html") else REQUIRED_CSP
+            # As três páginas do Mapa também liberam o fetch do aviso por e-mail ao Worker.
+            if len(rel.parts) == 3 and rel.parts[0] == "produtos" and rel.parts[1] in PAGINAS_COM_AVISO:
+                expected = SALES_PAGE_CSP_COM_AVISO
             match = re.search(r'http-equiv="Content-Security-Policy"\s+content="([^"]+)"', path.read_text(encoding="utf-8"))
             with self.subTest(page=rel.as_posix()):
                 self.assertIsNotNone(match, "página sem CSP")
