@@ -450,7 +450,7 @@ console.log(link.href);
             "termos/index.html": "2026-11-27",
             "privacidade/index.html": "2026-11-29",
             "js/paid-reports.js": None,
-            "produtos/decisao-fria/index.html": "2026-11-29",
+            "produtos/decisao-fria/index.html": "2026-11-30",
             "produtos/carteira-aguenta/index.html": "2026-11-26",
             "produtos/mapa-do-seu-teto/index.html": "2026-11-29",
             "produtos/mapa-do-seu-teto-vsl/index.html": "2026-11-29",
