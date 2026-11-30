@@ -69,7 +69,7 @@ class BlocoNaPaginaTests(unittest.TestCase):
                     caixa = re.search(r'<input type="checkbox"[^>]*>', bloco).group(0)
                     self.assertNotIn("checked", caixa)
                     self.assertIn("required", caixa)
-                    self.assertIn("Aceito receber esses três e-mails da DLT Academy sobre O Mapa do seu Teto, como descrito na", bloco)
+                    self.assertIn("Aceito receber esses e-mails da DLT Academy sobre o Mapa do seu Teto (no máximo cinco, até 31/12), como descrito na", bloco)
                     self.assertIn('href="/privacidade/"', bloco)
                     # O campo-isca está escondido de quem lê a tela e de leitor de tela.
                     self.assertRegex(bloco, r'class="sp-aviso-isca" aria-hidden="true"')
@@ -133,7 +133,7 @@ class PrivacidadeTests(unittest.TestCase):
         self.assertTrue(achado, "seção do aviso por e-mail")
         secao = achado.group(1)
         self.assertEqual(1, html.count('id="aviso-por-email"'))
-        for trecho in ("Aviso por e-mail (O Mapa do seu Teto)", "até três e-mails", "31/12/2026", "consentimento (LGPD, art. 7º, I)",
+        for trecho in ("Aviso por e-mail (O Mapa do seu Teto)", "no máximo cinco e-mails", "31/12/2026", "consentimento (LGPD, art. 7º, I)",
                        "só o e-mail, a data e a hora do aceite e a origem da visita", "15/01/2027", "fora do Brasil (LGPD, art. 33)",
                        "contato@dlt.academy", "sem o seu e-mail"):
             with self.subTest(trecho=trecho):
@@ -260,7 +260,7 @@ class CapturaTests(unittest.TestCase):
     def test_sem_caixa_ou_com_email_ruim_nada_e_enviado(self) -> None:
         r = rodar(caixa=False)
         self.assertEqual([], r["chamadas"])
-        self.assertEqual("Marque a caixa para receber os três e-mails.", r["msg"])
+        self.assertEqual("Marque a caixa para receber os avisos por e-mail.", r["msg"])
         self.assertEqual([], r["pixel"])
         for email in ("", "sem-arroba", "a@b", "a b@exemplo.com", "x" * 250 + "@exemplo.com", "a@exemplo.com,b@exemplo.com"):
             with self.subTest(email=email[:20]):

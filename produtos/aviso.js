@@ -3,7 +3,7 @@
 //
 // Liga cada bloco [data-aviso] da página: a pessoa deixa o e-mail, marca a
 // caixa de consentimento e o Worker (relatorio.dlt.academy/api/aviso) manda
-// até três e-mails antes de o preço mudar em 01/01. Sem JavaScript o bloco
+// no máximo cinco e-mails antes de o preço mudar em 01/01. Sem JavaScript o bloco
 // fica escondido: ele não é conteúdo essencial.
 //
 // Privacidade: o e-mail vai só ao Worker e nunca fica no navegador (nada em
@@ -26,7 +26,7 @@
   const EMAIL_SIMPLES = /^[^\s@<>"',;]+@[^\s@<>"',;.]+(\.[^\s@<>"',;.]+)+$/;
   const TEXTO = {
     email: "Confira o e-mail digitado.",
-    caixa: "Marque a caixa para receber os três e-mails.",
+    caixa: "Marque a caixa para receber os avisos por e-mail.",
     erro: "Não consegui registrar agora. Tente de novo em instantes.",
     enviando: "Enviando...",
   };
