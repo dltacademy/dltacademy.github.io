@@ -886,8 +886,15 @@ console.log(JSON.stringify({{ estadoVazio, estadoIgual, estadoGap, bloqueouSubmi
             self.assertIn('class="sp sp-v2"', html)
             self.assertIn('data-cta-segundos="563"', html)
         for trecho in ("sp-linha", "sp-assina", 'id="funciona-mesmo"', "Como é o relatório na prática?",
-                       "exemplo-relatorio-decisao-fria.pdf", "sp-funil-ponte"):
+                       "exemplo-relatorio-decisao-fria.pdf"):
             self.assertIn(trecho, hibrida)
+        # Destino de anúncio com uma oferta só (como a híbrida do Mapa, #174), título pela pergunta
+        # dos anúncios (#171) e imagem de compartilhamento própria (#180).
+        self.assertNotIn("sp-funil-ponte", hibrida)
+        for html in (vsl, hibrida):
+            self.assertIn("Acertou a direção <em>e mesmo assim perdeu dinheiro?</em>", html)
+            self.assertIn("https://dlt.academy/produtos/decisao-fria/og-image.png", html)
+            self.assertNotIn("Uns 10 min", html)
 
     def test_decisao_fria_sem_promessa_que_o_produto_nao_cumpre(self):
         """O formulário pago cobre entrar, aumentar, alavancar e recuperar; não avalia vendas.
