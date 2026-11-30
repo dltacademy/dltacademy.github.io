@@ -66,6 +66,8 @@
       corpo: {
         email: limpo,
         consentimento: true,
+        // Versão do texto da caixa que a pessoa viu (o Worker grava o texto dessa versão).
+        consentimento_versao: "aviso-2026-11-30-v2",
         produto: PRODUTO,
         utm: utmDaVisita(consulta),
         pagina: String(caminho || ""),
