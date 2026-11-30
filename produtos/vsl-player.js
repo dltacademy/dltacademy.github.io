@@ -32,6 +32,19 @@
     return /^\/[a-z0-9/_-]+\.vtt$/i.test(t) ? t : "";
   }
 
+  /**
+   * O que faz: Identifica retorno direto para oferta (#oferta ou e-mail do aviso, utm_medium=aviso).
+   * Por quê: Quem volta pelo e-mail de prazo final ou link direto de oferta não deve esperar o pitch inteiro para ver o botão de compra.
+   * Erro e ataque: Sem window.location ou com valores inesperados devolve false (mantém o atraso padrão de tráfego frio); não usa storage nem grava nada.
+   * Prova: tests/js/vsl-player.test.mjs ("retorno quente (#oferta ou utm_medium=aviso) libera os botões sem esperar o pitch").
+   */
+  function retornoQuente(loc) {
+    if (!loc) return false;
+    if (String(loc.hash || "").toLowerCase() === "#oferta") return true;
+    const busca = String(loc.search || "");
+    return /(?:^|[?&])utm_medium=aviso(?:&|$)/i.test(busca);
+  }
+
   function avisar(slot, dados) {
     const detalhe = Object.assign({ video: slot.getAttribute("data-vsl-slot") || "" }, dados);
     if (typeof window.fbq === "function" && detalhe.tipo === "progresso") {
@@ -110,6 +123,7 @@
     ctas.concat(leitura).forEach((c) => { c.hidden = true; });
     const mostrarLeitura = () => { leitura.forEach((c) => { c.hidden = false; }); };
     const mostrarCtas = () => { ctas.forEach((c) => { c.hidden = false; }); mostrarLeitura(); };
+    if (retornoQuente(typeof window !== "undefined" ? window.location : null)) mostrarCtas();
     if (leitura.length && typeof IntersectionObserver === "function") {
       const obs = new IntersectionObserver((entradas) => {
         entradas.forEach((e) => {

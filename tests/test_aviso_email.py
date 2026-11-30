@@ -183,6 +183,7 @@ const blocos = [bloco(), bloco()];
 const chamadas = [];
 const pixel = [];
 global.window = { location: { search: cenario.consulta || "", pathname: "/produtos/mapa-do-seu-teto-video/" } };
+if (typeof cenario.agoraMs === "number") Date.now = () => cenario.agoraMs;
 if (cenario.pixel) window.fbq = (...a) => pixel.push(a);
 global.document = { querySelectorAll: (sel) => (sel === "[data-aviso]" ? blocos.map((b) => b.el) : []) };
 global.fetch = (url, init) => {
@@ -291,6 +292,15 @@ class CapturaTests(unittest.TestCase):
     def test_o_email_some_do_campo_depois_do_ok(self) -> None:
         r = rodar()
         self.assertEqual("", r["emailNoCampo"])
+
+    def test_bloco_fica_escondido_a_partir_de_01_01_2027_brasilia(self) -> None:
+        # 2027-01-01T00:00:00-03:00 == 2027-01-01T03:00:00Z
+        virada_ms = 1798772400000
+        antes_virada = rodar(agoraMs=virada_ms - 1000)
+        self.assertEqual([False, False], antes_virada["antes"])
+        na_virada = rodar(agoraMs=virada_ms)
+        self.assertEqual([True, True], na_virada["antes"], "depois da virada o aviso nao aparece nem com JS")
+        self.assertEqual([], na_virada["chamadas"])
 
     def test_nada_fica_no_navegador_nem_na_url(self) -> None:
         # Só o código: os comentários podem citar o que o arquivo não faz.

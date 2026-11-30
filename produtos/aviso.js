@@ -17,6 +17,8 @@
 
   const ENDERECO = "https://relatorio.dlt.academy/api/aviso";
   const PRODUTO = "teto-avancado";
+  // 01/01/2027 00:00 em Brasília (UTC-3): após a virada do preço, o bloco fica escondido mesmo se o HTML demorar a mudar.
+  const FIM_AVISO_MS = Date.UTC(2027, 0, 1, 3, 0, 0);
   const CHAVES_UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   // O mesmo formato que o Worker aceita (src/aviso.js): valor curto e sem espaço.
   const UTM_VALIDO = /^[A-Za-z0-9._~+:-]{1,100}$/;
@@ -160,6 +162,7 @@
   }
 
   function iniciar() {
+    if (Date.now() >= FIM_AVISO_MS) return;
     const blocos = Array.from(document.querySelectorAll("[data-aviso]"));
     blocos.forEach((bloco) => ligar(bloco, blocos));
   }

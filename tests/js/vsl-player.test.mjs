@@ -38,7 +38,7 @@ function casa(e, sel) {
   return false;
 }
 
-function montar({ src = "", legenda = "", ctaSegundos = "", autoplayFalha = false, poupar = false } = {}) {
+function montar({ src = "", legenda = "", ctaSegundos = "", autoplayFalha = false, poupar = false, search = "", hash = "" } = {}) {
   const body = new El("body");
   const slot = body.appendChild(new El("div", { class: "sp-vsl", "data-vsl-slot": "mapa-teto-vsl", "data-video-src": src, "data-video-legenda": legenda, "data-cta-segundos": ctaSegundos }));
   const frame = slot.appendChild(new El("div", { class: "sp-vsl-frame" }));
@@ -70,6 +70,7 @@ function montar({ src = "", legenda = "", ctaSegundos = "", autoplayFalha = fals
   const window = {
     fbq: (...a) => pixel.push(a),
     matchMedia: () => ({ matches: poupar }),
+    location: { search, hash },
   };
   class IO { constructor(fn) { this.fn = fn; observadores.push(this); } observe() {} disconnect() { this.fora = true; } }
   const ctx = vm.createContext({ IntersectionObserver: IO, window, document, navigator: {}, CustomEvent: class { constructor(t, o) { this.type = t; this.detail = o.detail; } }, Promise, Number, Array, Set, Object, String });
@@ -177,4 +178,17 @@ test("legenda que falha não derruba o vídeo", () => {
   (p.video.ouvintes.error || []).forEach((fn) => fn({ type: "error", target: { tagName: "TRACK" } }));
   assert.equal(p.frame.children.some((c) => c.tagName === "VIDEO"), true, "o vídeo continua");
   assert.equal(p.cta.hidden, true, "o botão continua esperando o preço");
+});
+
+test("retorno quente (#oferta ou utm_medium=aviso) libera os botões sem esperar o pitch", () => {
+  const porHash = montar({ src: "https://video.dlt.academy/teto/vsl-v8.mp4", ctaSegundos: "747", hash: "#oferta" });
+  assert.equal(porHash.cta.hidden, false);
+  assert.equal(porHash.barra.hidden, false);
+
+  const porEmail = montar({ src: "https://video.dlt.academy/teto/vsl-v8.mp4", ctaSegundos: "747", search: "?utm_source=email&utm_medium=aviso&utm_campaign=teto-virada&utm_content=e1" });
+  assert.equal(porEmail.cta.hidden, false);
+  assert.equal(porEmail.barra.hidden, false);
+
+  const frio = montar({ src: "https://video.dlt.academy/teto/vsl-v8.mp4", ctaSegundos: "747", search: "?utm_source=meta&utm_medium=pago&utm_campaign=teto-r1" });
+  assert.equal(frio.cta.hidden, true, "tráfego frio continua esperando o preço");
 });
