@@ -30,7 +30,8 @@
 <link rel="stylesheet" href="/styles-portal.css">
 <link rel="stylesheet" href="/blog/styles-blog.css">
 <link rel="stylesheet" href="/dlt-patterns.css">
-<link rel="stylesheet" href="/produtos/produtos.css?v=20261130a">
+<link rel="stylesheet" href="/produtos/produtos.css?v=20261201a">
+<link rel="stylesheet" href="/produtos/mapa-v2.css?v=20261201a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,10 +52,30 @@
 </head>
 <body>
 <header class="top"><div class="wrap header-row"><a class="brand" href="/"><img src="/assets/dlt-logo-light.png" alt="DLT Academy"></a><nav class="header-nav" aria-label="Navegação principal"><a href="/#relatorios">Relatórios</a><a href="/ferramentas/">Ferramentas</a><a href="/guias/">Guias</a><a href="/blog/">Blog</a><a href="/sobre/">Sobre</a></nav></div></header>
-<main class="sp" id="top" data-produto="teto-avancado" data-preco="97">
+<main class="sp sp-v2" id="top" data-produto="teto-avancado" data-preco="97">
+  <svg class="sp-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-curva" viewBox="0 0 24 24"><path d="M3 18l5-5 4 3 8-10"/><path d="M15 6h5v5"/></symbol>
+<symbol id="i-trava" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-fala" viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></symbol>
+<symbol id="i-cartao" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.5-4M4 4v4h4M4 13a8 8 0 0014.5 4M20 20v-4h-4"/></symbol>
+<symbol id="i-plano" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+<symbol id="i-painel" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+<symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-troca" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></symbol>
+<symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+</defs></svg>
 
-  <section class="sp-hero-vsl" data-topo>
-    <p class="sp-kicker">O Mapa do seu Teto · Ciclo de Virada (até 31/12)</p>
+  <section class="sp-faixa sp-topo sp-hero-vsl" data-topo>
+    <svg class="sp-curva" viewBox="0 0 900 320" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+      <line class="sp-curva-teto" x1="0" y1="96" x2="900" y2="96"/>
+      <path class="sp-curva-sobe" pathLength="1" d="M-10 292 C 140 288 260 230 340 160 C 400 108 440 96 480 96"/>
+      <path class="sp-curva-volta" pathLength="1" d="M480 96 C 540 96 560 150 620 180 C 690 215 780 210 910 206"/>
+      <circle class="sp-curva-toque" cx="480" cy="96" r="7"/>
+    </svg>
+    <p class="sp-kicker sp-caps">O Mapa do seu Teto · Ciclo de Virada (até 31/12)</p>
     <h1>Por que a sua renda volta para o mesmo número <em>justo depois do melhor mês?</em></h1>
     <p class="sp-lede">Mais horas, mais curso e mais cliente não passam desse número, porque o freio aparece justo quando o crescimento engrena. O vídeo mostra onde ele costuma estar e como achar o seu antes do próximo pico.</p>
 
@@ -79,28 +100,43 @@
     </div>
   </section>
 
-  <section class="sp-oferta" aria-labelledby="oferta" data-oferta data-vsl-cta>
-    <div>
-      <p class="sp-kicker">Ciclo de Virada · lançamento até 31 de dezembro de 2026</p>
-      <h2 id="oferta">Comece 2027 com o seu teto mapeado: Dia 0 + Kit da Hora H + Dia 7</h2>
-      <p class="sp-preco">R$ 97<small>valor de lançamento · pagamento único por ciclo</small></p>
-      <p class="sp-preco-nota">Condição de lançamento válida até 31/12/2026 (a partir de 01/01/2027 o ciclo passa para R$ 148). Quem entra agora atravessa o 1º trimestre de 2027 com o plano rodando e garante o próximo ciclo pelos mesmos R$ 97, sem assinatura.</p>
-      <div class="sp-garantia"><span aria-hidden="true">↺</span><p><strong>Garantia do Espelho Real (7 dias):</strong> você decide por dentro, não por este vídeo. Gere o seu Mapa, baixe o PDF de 8 páginas e confira se fala mesmo do seu caso com as suas próprias palavras. Se parecer texto genérico, ou se desistir por qualquer motivo em até 7 dias, responda ao e-mail do recibo e devolvemos os R$ 97 inteiros. Regras nos <a href="/termos/">Termos</a>.</p></div>
-    </div>
-    <div>
-      <ul>
-        <li><strong>Dia 0 (10 a 15 min):</strong> leitura das suas 3 cenas pelo sistema proprietário de agentes especializados, curva personalizada, 3 travas e PDF de 8 páginas</li>
-        <li><strong>Kit da Hora H incluído:</strong> Roteiros Editáveis de Conversa, Cartão de Bolso dos 60 Segundos, Recalibração Sem Culpa no Dia 7 (+ versão pela metade) e Agenda 90 dias com lembretes neutros</li>
-        <li><strong>Privacidade e controle:</strong> sem senha de banco nem CPF; link ativo por 10 dias com botão de apagar na hora (<a href="/privacidade/">Privacidade</a>)</li>
-      </ul>
-      <a class="sp-cta" href="https://relatorio.dlt.academy/comprar/teto-avancado?utm_source=portal&amp;utm_medium=pagina-de-vendas-vsl&amp;utm_content=vsl-oferta" rel="noopener noreferrer" referrerpolicy="no-referrer">Quero o Mapa do meu Teto <span class="sp-cta-preco">· R$ 97</span></a>
-      <p class="sp-letra">Monte o seu Mapa antes do próximo mês bom. Pix ou cartão pelo Stripe · Material educacional sobre hábitos com dinheiro: não é diagnóstico nem recomendação de investimento.</p>
+  <section class="sp-faixa sp-tom-b sp-luz-ambar sp-oferta" aria-labelledby="oferta" data-oferta data-vsl-cta>
+    <div class="sp-oferta-cartao">
+      <div>
+        <p class="sp-kicker sp-caps">Ciclo de Virada · lançamento até 31 de dezembro de 2026</p>
+        <h2 id="oferta">Comece 2027 com o seu teto mapeado: Dia 0 + Kit da Hora H + Dia 7</h2>
+        <div class="sp-preco-bloco">
+          <p class="sp-preco-de"><s>R$ 148</s><span>a partir de 01/01</span></p>
+          <p class="sp-preco">R$ 97<small>pagamento único · ciclo de 90 dias</small></p>
+          <p class="sp-prazo"><svg class="sp-ico" aria-hidden="true" focusable="false"><use href="#i-agenda"/></svg>até 31/12</p>
+        </div>
+        <p class="sp-preco-nota">Condição de lançamento válida até 31/12/2026 (a partir de 01/01/2027 o ciclo passa para R$ 148). Quem entra agora atravessa o 1º trimestre de 2027 com o plano rodando e garante o próximo ciclo pelos mesmos R$ 97, sem assinatura.</p>
+      </div>
+      <div>
+        <ul class="sp-checks">
+          <li><svg class="sp-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Dia 0 (10 a 15 min):</strong> leitura das suas 3 cenas pelo sistema proprietário de agentes especializados, curva personalizada, 3 travas e PDF de 8 páginas</span></li>
+          <li><svg class="sp-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Kit da Hora H incluído:</strong> Roteiros Editáveis de Conversa, Cartão de Bolso dos 60 Segundos, Recalibração Sem Culpa no Dia 7 (+ versão pela metade) e Agenda 90 dias com lembretes neutros</span></li>
+          <li><svg class="sp-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Privacidade e controle:</strong> sem senha de banco nem CPF; link ativo por 10 dias com botão de apagar na hora (<a href="/privacidade/">Privacidade</a>)</span></li>
+        </ul>
+        <div class="sp-garantia"><div class="sp-garantia-cab"><svg class="sp-ico" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg><strong>Garantia do Espelho Real · 7 dias</strong></div><p>Você decide por dentro, não por este vídeo. Gere o seu Mapa, baixe o PDF de 8 páginas e confira se fala mesmo do seu caso com as suas próprias palavras. Se parecer texto genérico, ou se desistir por qualquer motivo em até 7 dias, responda ao e-mail do recibo e devolvemos os R$ 97 inteiros. Regras nos <a href="/termos/">Termos</a>.</p></div>
+        <a class="sp-cta" href="https://relatorio.dlt.academy/comprar/teto-avancado?utm_source=portal&amp;utm_medium=pagina-de-vendas-vsl&amp;utm_content=vsl-oferta" rel="noopener noreferrer" referrerpolicy="no-referrer">Quero o Mapa do meu Teto <span class="sp-cta-preco">· R$ 97</span></a>
+        <p class="sp-pague"><svg class="sp-ico" aria-hidden="true" focusable="false"><use href="#i-cartao"/></svg>Pix ou cartão pelo Stripe</p>
+        <p class="sp-letra">Monte o seu Mapa antes do próximo mês bom. Material educacional sobre hábitos com dinheiro: não é diagnóstico nem recomendação de investimento.</p>
+      </div>
     </div>
   </section>
 
-  <section class="sp-aviso" aria-labelledby="aviso-titulo-1" data-aviso hidden>
-    <h2 id="aviso-titulo-1">Prefere decidir com calma?</h2>
-    <p>Deixe o e-mail e eu aviso antes de o preço mudar em 01/01. São três e-mails até 31/12, e você sai quando quiser.</p>
+  <section class="sp-aviso" data-tom="a" aria-labelledby="aviso-titulo-1" data-aviso hidden>
+    <div class="sp-aviso-corpo">
+      <div class="sp-aviso-topo">
+        <span class="sp-aviso-cal" aria-hidden="true">01/01</span>
+        <div>
+          <h2 id="aviso-titulo-1">Prefere decidir com calma?</h2>
+          <p>Deixe o e-mail e eu aviso antes de o preço mudar em 01/01. São três e-mails até 31/12, e você sai quando quiser.</p>
+          <p class="sp-aviso-preco">R$ 97 até 31/12 · R$ 148 depois</p>
+        </div>
+      </div>
+      <div>
     <form class="sp-aviso-form" data-aviso-form novalidate>
       <div class="sp-aviso-linha">
         <input type="email" id="aviso-email-1" name="email" placeholder="seu melhor e-mail" aria-label="Seu melhor e-mail" autocomplete="email" inputmode="email" maxlength="254" required>
@@ -111,20 +147,23 @@
       <p class="sp-aviso-msg" role="status" aria-live="polite" data-aviso-msg></p>
     </form>
     <p class="sp-aviso-ok" role="status" data-aviso-ok hidden>Pronto. O primeiro e-mail já está a caminho (olhe também o spam e as promoções).</p>
+      </div>
+    </div>
   </section>
 
-  <section class="faq" aria-labelledby="perguntas"><h2 id="perguntas">Dúvidas rápidas antes de clicar</h2>
+  <section class="faq sp-faixa sp-tom-b" aria-labelledby="perguntas"><h2 id="perguntas">Dúvidas rápidas antes de clicar</h2>
+    <details><summary>Como é o relatório na prática?</summary><p>É um relatório de 8 páginas com a leitura das suas 3 cenas, a sua curva com o número do teto marcado, as 3 travas e o Kit da Hora H, e depois o ajuste do Dia 7. Você pode ver um exemplo completo, com um caso fictício: <a class="sp-pdf-exemplo" href="/produtos/mapa-do-seu-teto/exemplo-relatorio-mapa-do-seu-teto.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Ver o PDF de exemplo</a>.</p></details>
     <details><summary>Isso é atendimento clínico ou avaliação psicológica?</summary><p>Não. É material educacional e prático sobre hábitos com dinheiro para usar na sua semana. Não emite diagnóstico, não substitui atendimento profissional e não indica ativos nem promete retorno.</p></details>
     <details><summary>Funciona para renda variável ou patrimônio acumulado?</summary><p>Sim. Você escolhe se quer marcar o seu teto em renda mensal ou patrimônio acumulado, e o plano é montado sobre os eventos reais da sua próxima semana (proposta, entrada maior, pedido em casa ou delegação).</p></details>
     <details><summary>Quanto tempo leva para preencher e receber?</summary><p>No Dia 0, de 10 a 15 minutos em campos curtos guiados (no celular ou computador) e poucos minutos para gerar o relatório e o PDF de 8 páginas. No Dia 7, cerca de 5 minutos para recalibrar os 90 dias.</p></details>
     <details><summary>Como funciona a Garantia do Espelho Real de 7 dias?</summary><p>Em até 7 dias corridos da compra, responda ao e-mail do recibo ou escreva para <a href="mailto:contato@dlt.academy">contato@dlt.academy</a>. Devolvemos os R$ 97 inteiros pelo mesmo meio de pagamento, sem formulário. É também o seu direito de arrependimento (CDC, art. 49), sem condições. Confirmamos o pedido por e-mail.</p></details>
   </section>
 
-  <section class="sp-continuar" aria-labelledby="continuar">
+  <section class="sp-faixa sp-tom-a sp-continuar" aria-labelledby="continuar">
     <div class="sp-continuar-texto">
       <p class="sp-kicker">Quer ver mais detalhes ou começar grátis?</p>
       <h2 id="continuar">Veja o exemplo completo em texto ou teste o protocolo gratuito</h2>
-      <p>Na versão híbrida e na página completa você pode testar a calculadora Pico × Média, abrir o PDF fictício de 8 páginas e ler os 4 casos de exemplo. Se quiser começar grátis, o protocolo roda em 8 minutos no navegador.</p>
+      <p>Na versão híbrida e na página completa você pode testar a calculadora Pico × Média, abrir o PDF fictício de 8 páginas. Se quiser começar grátis, o protocolo roda em 8 minutos no navegador.</p>
     </div>
     <div class="sp-continuar-acoes">
       <a class="sp-atalho-link" href="/produtos/mapa-do-seu-teto/">Ver página completa em texto →</a>
@@ -133,9 +172,17 @@
     </div>
   </section>
 
-  <section class="sp-aviso" aria-labelledby="aviso-titulo-2" data-aviso hidden>
-    <h2 id="aviso-titulo-2">Prefere decidir com calma?</h2>
-    <p>Deixe o e-mail e eu aviso antes de o preço mudar em 01/01. São três e-mails até 31/12, e você sai quando quiser.</p>
+  <section class="sp-aviso" data-tom="b" aria-labelledby="aviso-titulo-2" data-aviso hidden>
+    <div class="sp-aviso-corpo">
+      <div class="sp-aviso-topo">
+        <span class="sp-aviso-cal" aria-hidden="true">01/01</span>
+        <div>
+          <h2 id="aviso-titulo-2">Prefere decidir com calma?</h2>
+          <p>Deixe o e-mail e eu aviso antes de o preço mudar em 01/01. São três e-mails até 31/12, e você sai quando quiser.</p>
+          <p class="sp-aviso-preco">R$ 97 até 31/12 · R$ 148 depois</p>
+        </div>
+      </div>
+      <div>
     <form class="sp-aviso-form" data-aviso-form novalidate>
       <div class="sp-aviso-linha">
         <input type="email" id="aviso-email-2" name="email" placeholder="seu melhor e-mail" aria-label="Seu melhor e-mail" autocomplete="email" inputmode="email" maxlength="254" required>
@@ -146,10 +193,12 @@
       <p class="sp-aviso-msg" role="status" aria-live="polite" data-aviso-msg></p>
     </form>
     <p class="sp-aviso-ok" role="status" data-aviso-ok hidden>Pronto. O primeiro e-mail já está a caminho (olhe também o spam e as promoções).</p>
+      </div>
+    </div>
   </section>
 </main>
 
-<div class="sp-barra-fixa" data-barra-fixa data-vsl-cta><p>O Mapa do seu Teto<strong>R$ 97</strong></p><a class="sp-cta" href="https://relatorio.dlt.academy/comprar/teto-avancado?utm_source=portal&amp;utm_medium=pagina-de-vendas-vsl&amp;utm_content=vsl-barra-celular" rel="noopener noreferrer" referrerpolicy="no-referrer">Quero o Mapa do meu Teto</a></div>
+<div class="sp-barra-fixa" data-barra-fixa data-vsl-cta><p>O Mapa do seu Teto<strong>R$ 97</strong><span class="sp-barra-ate">até 31/12</span></p><a class="sp-cta" href="https://relatorio.dlt.academy/comprar/teto-avancado?utm_source=portal&amp;utm_medium=pagina-de-vendas-vsl&amp;utm_content=vsl-barra-celular" rel="noopener noreferrer" referrerpolicy="no-referrer">Quero o Mapa do meu Teto</a></div>
 
 <footer><div class="wrap"><p>DLT Academy · Engenharia de Tomada de Decisão e Inteligência Financeira. Material educacional; não é recomendação de investimento nem promessa de retorno.</p><p><a href="/sobre/">Sobre a DLT Academy</a> · <a href="/transparencia/">Transparência</a> · <a href="/privacidade/">Privacidade</a> · <a href="/termos/">Termos</a> · Suporte: <a href="mailto:contato@dlt.academy">contato@dlt.academy</a></p><p class="footer-social"><a href="/comunidade/">Comunidade</a>: <a href="https://t.me/dltacademyc" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Canal no Telegram</a> · <a href="https://t.me/dltacademy" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Grupo</a> · <a href="https://www.youtube.com/c/DLTAcademy" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></p><p>© 2026 DLT Academy</p></div></footer>
 <script src="/js/dlt-interactions.js"></script>
