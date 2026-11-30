@@ -46,7 +46,7 @@
 .sp-v2 .sp-cab .sp-sub { margin-bottom: 0; }
 
 /* ---- topo: a curva da marca atrás do título ------------------- */
-.sp.sp-v2 > section.sp-topo { position: relative; overflow: hidden; background: none; padding-top: clamp(40px, 7vw, 72px); padding-bottom: clamp(36px, 6vw, 64px); margin: 0; }
+.sp.sp-v2 > section.sp-topo { position: relative; overflow: hidden; background: none; padding-top: clamp(4px, 2vw, 48px); padding-bottom: clamp(36px, 6vw, 64px); margin: 0; }
 .sp-v2 .sp-topo > *:not(.sp-curva) { position: relative; z-index: 1; }
 .sp-v2 .sp-curva { position: absolute; left: 0; top: 0; width: 100%; height: min(440px, 100%); z-index: 0; opacity: .32; pointer-events: none; -webkit-mask-image: linear-gradient(#000 68%, transparent); mask-image: linear-gradient(#000 68%, transparent); }
 .sp-v2 .sp-curva-teto { stroke: var(--v2-ceil); stroke-width: 1.5; stroke-dasharray: 9 9; fill: none; opacity: .75; }
@@ -55,10 +55,10 @@
 .sp-v2 .sp-curva-volta { stroke: var(--text-dim); }
 .sp-v2 .sp-curva-toque { fill: var(--v2-ceil); stroke: var(--v2-a); stroke-width: 3; }
 .sp-v2 .sp-hero-vsl { text-align: center; }
-.sp-v2 .sp-hero-vsl h1 { font-size: clamp(1.875rem, 6.4vw, 3rem); max-width: 22ch; text-shadow: 0 2px 26px rgba(6,9,15,.85); }
+.sp-v2 .sp-hero-vsl h1 { font-size: clamp(1.75rem, 6.2vw, 3rem); margin-top: 6px; max-width: 22ch; text-shadow: 0 2px 26px rgba(6,9,15,.85); }
 .sp-v2 .sp-hero-vsl .sp-lede { font-size: 1.05rem; line-height: 1.6; max-width: 56ch; }
 .sp-v2 .sp-vsl, .sp-v2 .sp-vsl-acao { max-width: 860px; margin-left: auto; margin-right: auto; }
-.sp.sp-v2 .sp-vsl { position: relative; padding: 0; border: 0; background: none; box-shadow: none; margin-top: 30px; margin-bottom: 26px; }
+.sp.sp-v2 .sp-vsl { position: relative; padding: 0; border: 0; background: none; box-shadow: none; margin-top: 20px; margin-bottom: 22px; }
 .sp.sp-v2 .sp-vsl::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 2px; background: repeating-linear-gradient(90deg, rgba(251,191,36,.7) 0 10px, transparent 10px 20px); }
 .sp-v2 .sp-vsl-frame { border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 70px rgba(0,0,0,.55), 0 0 70px rgba(74,141,248,.12); }
 .sp-v2 .sp-vsl-legenda { margin: 12px 2px 0; }
@@ -232,3 +232,12 @@
 .sp-v2 .sp-hero h1 { font-size: clamp(1.875rem, 6.4vw, 3rem); text-shadow: 0 2px 26px rgba(6,9,15,.85); }
 .sp-v2 .sp-hero .sp-lede { font-size: 1.05rem; line-height: 1.6; }
 @media (min-width: 861px) { .sp-v2 .sp-hero { align-items: center; } }
+
+/* Página de destino de anúncio: sem menu (cada link é uma saída) e cabeçalho de uma linha só. */
+.sp-v2-pagina .header-nav { display: none; }
+.sp-v2-pagina header.top { padding-top: 0; padding-bottom: 0; }
+.sp-v2-pagina header.top > .wrap { min-height: 48px; }
+.sp-v2-pagina header.top .brand { min-height: 0; }
+.sp-v2-pagina header.top .brand img { height: 32px; width: auto; }
+.sp-v2-pagina .sp.sp-v2 > section.sp-faixa.sp-topo.sp-topo { padding-top: 22px; }
+@media (min-width: 900px) { .sp-v2-pagina .sp.sp-v2 > section.sp-faixa.sp-topo.sp-topo { padding-top: 48px; } }
