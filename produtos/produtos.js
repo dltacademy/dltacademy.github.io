@@ -479,13 +479,14 @@
   }
 
   /**
-   * O que faz: Repassa aos botões de compra os utm_* com que a pessoa chegou à página (o vídeo, o anúncio, a mensagem).
-   * Por quê: Os botões levam utm fixos do portal; sem o repasse, a venda vinda de uma peça aparece no Stripe como "portal", e não dá para saber qual peça vendeu.
-   * Erro e ataque: Só os cinco utm_* passam, cada um até 200 caracteres e sem caractere de controle; o resto da visita é ignorado. Só links https de relatorio.dlt.academy/comprar/ são tocados, e o destino não muda. Sem utm válido na visita, nada muda. A posição do botão (o utm_content fixo) segue no utm_term, se a visita não trouxer um. O Worker revalida cada valor.
+   * O que faz: Repassa aos botões de compra e aos links internos entre páginas de venda (/produtos/*) os utm_* com que a pessoa chegou à página (o vídeo, o anúncio, a mensagem).
+   * Por quê: Os botões levam utm fixos do portal e trocar entre página de vídeo e página em texto sem repasse perderia a origem do anúncio antes do Stripe ou do aviso por e-mail.
+   * Erro e ataque: Só os cinco utm_* passam, cada um até 200 caracteres e sem caractere de controle; o resto da visita é ignorado. Só links https de relatorio.dlt.academy/comprar/ e caminhos locais /produtos/* são tocados, e o destino não muda. Sem utm válido na visita, nada muda. Nos botões de compra, a posição do botão (utm_content fixo) segue no utm_term, se a visita não trouxer um. O Worker revalida cada valor.
    * Prova: tests/test_paid_reports.py (test_botoes_de_compra_herdam_utm_da_visita).
    */
   const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   const COMPRA = 'a[href^="https://relatorio.dlt.academy/comprar/"]';
+  const PRODUTO_INTERNO = 'a[href^="/produtos/"]';
   function repassarUtm() {
     let visita;
     try { visita = new URLSearchParams((window.location && window.location.search) || ""); } catch (e) { return; }
@@ -501,6 +502,16 @@
       vindos.forEach((k) => url.searchParams.set(k, visita.get(k)));
       if (posicao && !vindos.includes("utm_term")) url.searchParams.set("utm_term", posicao);
       a.setAttribute("href", url.toString());
+    });
+    document.querySelectorAll(PRODUTO_INTERNO).forEach((a) => {
+      const bruto = a.getAttribute("href") || "";
+      if (!bruto.startsWith("/produtos/") || /\.pdf(?:[?#]|$)/i.test(bruto)) return;
+      let url;
+      try { url = new URL(bruto, "https://dlt.academy"); } catch (e) { return; }
+      if (url.origin !== "https://dlt.academy" || !url.pathname.startsWith("/produtos/")) return;
+      UTM.forEach((k) => url.searchParams.delete(k));
+      vindos.forEach((k) => url.searchParams.set(k, visita.get(k)));
+      a.setAttribute("href", url.pathname + url.search + url.hash);
     });
   }
 

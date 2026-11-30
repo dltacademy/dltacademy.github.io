@@ -901,5 +901,59 @@ console.log(JSON.stringify({{ estadoVazio, estadoIgual, estadoGap, bloqueouSubmi
         self.assertIn("art. 49", pagina)
         self.assertIn("casos de teste", pagina)
 
+    def test_hibrida_teto_conversao_bonus_e_utm_interno(self):
+        """A página híbrida do Mapa ancora abaixo do vídeo em #recebe, lista o bônus pós-ciclo
+        honesto, põe a objeção de chats de IA comuns em 1º lugar e repassa utm_* em links /produtos/*."""
+        hibrida = (self.root / "produtos/mapa-do-seu-teto-video/index.html").read_text(encoding="utf-8")
+        texto = (self.root / "produtos/mapa-do-seu-teto/index.html").read_text(encoding="utf-8")
+        produtos_js = str(self.root / "produtos/produtos.js")
+
+        bloco_legenda = hibrida.split('class="sp-vsl-legenda"')[1].split("</div>")[0]
+        self.assertIn('href="#recebe"', bloco_legenda)
+        self.assertNotIn("/produtos/mapa-do-seu-teto/", bloco_legenda)
+        self.assertIn("Responda no seu ritmo · link salvo no e-mail", hibrida)
+        self.assertIn("Bônus pós-ciclo (relato honesto)", hibrida)
+        self.assertIn("o que funcionou (ou não funcionou)", hibrida)
+        self.assertIn("Bônus pós-ciclo (relato honesto)", texto)
+        self.assertIn("Construí patrimônio para não precisar mais trabalhar duas vezes e perdi as duas", hibrida)
+        bloco_obj = hibrida.split('id="funciona-mesmo"')[1].split("</ul>")[0]
+        self.assertLess(
+            bloco_obj.index("Mesmo que você já use chats de IA comuns"),
+            bloco_obj.index("Mesmo sem tempo para curso longo"),
+        )
+
+        script = f"""
+const fs = require("node:fs");
+const codigo = fs.readFileSync({json.dumps(produtos_js)}, "utf8");
+function linkMock(href) {{
+  return {{ href, getAttribute() {{ return this.href; }}, setAttribute(k, v) {{ this[k] = v; }} }};
+}}
+const interno = linkMock("/produtos/mapa-do-seu-teto/?utm_source=antigo#oferta");
+const pdf = linkMock("/produtos/mapa-do-seu-teto/exemplo-relatorio-mapa-do-seu-teto.pdf");
+global.window = {{ location: {{ search: "?utm_source=meta&utm_medium=pago&utm_campaign=teto-r1&utm_content=C5" }} }};
+global.requestAnimationFrame = (fn) => fn();
+global.document = {{
+  body: {{ onbeforematch: null }},
+  getElementById: () => null,
+  querySelector: () => null,
+  querySelectorAll(sel) {{
+    if (sel === 'a[href^="/produtos/"]') return [interno, pdf];
+    return [];
+  }},
+}};
+eval(codigo);
+console.log(JSON.stringify({{ interno: interno.href, pdf: pdf.href }}));
+"""
+        proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+        out = json.loads(proc.stdout)
+        self.assertEqual(
+            "/produtos/mapa-do-seu-teto/?utm_source=meta&utm_medium=pago&utm_campaign=teto-r1&utm_content=C5#oferta",
+            out["interno"],
+        )
+        self.assertEqual(
+            "/produtos/mapa-do-seu-teto/exemplo-relatorio-mapa-do-seu-teto.pdf",
+            out["pdf"],
+        )
+
 if __name__ == "__main__":
     unittest.main()
