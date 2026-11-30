@@ -1,0 +1,243 @@
+/* ============================================================
+   Mapa do seu Teto: visual v2 das três páginas de venda.
+   Carregado só por /produtos/mapa-do-seu-teto/, -video/ e -vsl/, depois de
+   produtos.css. Tudo vive sob .sp-v2 (classe do <main>), então o Decisão Fria
+   e A Carteira Aguenta? continuam exatamente como estavam.
+
+   Identidade: a curva da marca em vídeo. Verde só na subida, âmbar = o limite
+   (a linha do teto), azul = a trava. Superfícies alternadas, sem cartão com
+   borda, no máximo três rótulos em caixa alta por página.
+   Sem imagem nem fonte nova: ícones são SVG inline (sprite em cada página).
+   ============================================================ */
+
+.sp.sp-v2 {
+  --v2-a: #06090F;
+  --v2-b: #0B1630;
+  --v2-ceil: #fbbf24;
+  --v2-blue: #4a8df8;
+  --v2-green: #4ade80;
+  --v2-px: max(20px, calc((100% - 1080px) / 2));
+  --v2-py: clamp(52px, 9vw, 92px);
+  max-width: none; margin: 0; padding: 0;
+  font-size: 1.05rem; line-height: 1.6;
+}
+.sp-v2 p, .sp-v2 li { line-height: 1.6; }
+.sp-v2 .sp-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sp-v2 .sp-ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+
+/* ---- faixas de largura inteira ------------------------------- */
+.sp.sp-v2 > section.sp-faixa { margin: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+.sp.sp-v2 > section.sp-faixa:not(.sp-hero):not(.sp-oferta):not(.sp-continuar) { padding: var(--v2-py) var(--v2-px); }
+.sp.sp-v2 > section.sp-faixa.sp-hero,
+.sp.sp-v2 > section.sp-faixa.sp-oferta,
+.sp.sp-v2 > section.sp-faixa.sp-continuar { padding: var(--v2-py) var(--v2-px); }
+.sp.sp-v2 > section.sp-faixa.sp-tom-a { background-color: var(--v2-a); }
+.sp.sp-v2 > section.sp-faixa.sp-tom-b { background-color: var(--v2-b); }
+.sp.sp-v2 > section.sp-faixa.sp-luz { background-image: radial-gradient(90% 320px at 50% 0, rgba(74,141,248,.16), transparent 72%); }
+.sp.sp-v2 > section.sp-faixa.sp-luz-ambar { background-image: radial-gradient(70% 340px at 85% 0, rgba(251,191,36,.10), transparent 70%), radial-gradient(80% 300px at 10% 0, rgba(74,141,248,.14), transparent 70%); }
+
+/* ---- tipografia ---------------------------------------------- */
+.sp.sp-v2 > section > h2 { font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 16px; max-width: 22em; text-wrap: balance; }
+.sp-v2 .sp-sub { font-size: 1.05rem; line-height: 1.6; max-width: 60ch; margin: 0 0 30px; }
+.sp-v2 .sp-kicker { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-dim); margin: 0 0 10px; }
+.sp-v2 .sp-kicker.sp-caps { font-size: 0.75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--v2-ceil); }
+.sp-v2 .sp-cab { max-width: 640px; margin: 0 0 34px; }
+.sp-v2 .sp-cab h2 { margin-bottom: 12px; }
+.sp-v2 .sp-cab .sp-sub { margin-bottom: 0; }
+
+/* ---- topo: a curva da marca atrás do título ------------------- */
+.sp.sp-v2 > section.sp-topo { position: relative; overflow: hidden; background: none; padding-top: clamp(4px, 2vw, 48px); padding-bottom: clamp(36px, 6vw, 64px); margin: 0; }
+.sp-v2 .sp-topo > *:not(.sp-curva) { position: relative; z-index: 1; }
+.sp-v2 .sp-curva { position: absolute; left: 0; top: 0; width: 100%; height: min(440px, 100%); z-index: 0; opacity: .32; pointer-events: none; -webkit-mask-image: linear-gradient(#000 68%, transparent); mask-image: linear-gradient(#000 68%, transparent); }
+.sp-v2 .sp-curva-teto { stroke: var(--v2-ceil); stroke-width: 1.5; stroke-dasharray: 9 9; fill: none; opacity: .75; }
+.sp-v2 .sp-curva-sobe, .sp-v2 .sp-curva-volta { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.sp-v2 .sp-curva-sobe { stroke: var(--v2-green); }
+.sp-v2 .sp-curva-volta { stroke: var(--text-dim); }
+.sp-v2 .sp-curva-toque { fill: var(--v2-ceil); stroke: var(--v2-a); stroke-width: 3; }
+.sp-v2 .sp-hero-vsl { text-align: center; }
+.sp-v2 .sp-hero-vsl h1 { font-size: clamp(1.75rem, 6.2vw, 3rem); margin-top: 6px; max-width: 22ch; text-shadow: 0 2px 26px rgba(6,9,15,.85); }
+.sp-v2 .sp-hero-vsl .sp-lede { font-size: 1.05rem; line-height: 1.6; max-width: 56ch; }
+.sp-v2 .sp-vsl, .sp-v2 .sp-vsl-acao { max-width: 860px; margin-left: auto; margin-right: auto; }
+.sp.sp-v2 .sp-vsl { position: relative; padding: 0; border: 0; background: none; box-shadow: none; margin-top: 20px; margin-bottom: 22px; }
+.sp.sp-v2 .sp-vsl::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 2px; background: repeating-linear-gradient(90deg, rgba(251,191,36,.7) 0 10px, transparent 10px 20px); }
+.sp-v2 .sp-vsl-frame { border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 70px rgba(0,0,0,.55), 0 0 70px rgba(74,141,248,.12); }
+.sp-v2 .sp-vsl-legenda { margin: 12px 2px 0; }
+.sp-v2 .sp-hero-vsl .sp-trust { justify-content: center; }
+.sp-v2 .sp-trust { margin-top: 20px; }
+.sp-v2 .sp-hero-alt { margin-top: 14px; }
+
+/* ---- linha do tempo ------------------------------------------ */
+.sp-v2 .sp-linha { list-style: none; margin: 0; padding: 0; max-width: 720px; }
+.sp-v2 .sp-no { position: relative; padding: 0 0 38px 46px; --cor: 251,191,36; --prox: 74,141,248; }
+.sp-v2 .sp-no-b { --cor: 74,141,248; --prox: 74,222,128; }
+.sp-v2 .sp-no-c { --cor: 74,222,128; padding-bottom: 0; }
+.sp-v2 .sp-no::before { content: ""; position: absolute; left: 9px; top: 28px; bottom: 2px; width: 2px; background: linear-gradient(rgb(var(--cor)), rgb(var(--prox))); opacity: .7; }
+.sp-v2 .sp-no-c::before { display: none; }
+.sp-v2 .sp-no-ponto { position: absolute; left: 0; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--v2-b); border: 3px solid rgb(var(--cor)); box-shadow: 0 0 0 6px rgba(var(--cor), .16), 0 0 22px rgba(var(--cor), .4); }
+.sp-v2 .sp-no h3 { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 4px; color: rgb(var(--cor)); }
+.sp-v2 .sp-no h3 small { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; color: var(--text-dim); margin-left: 8px; white-space: nowrap; }
+.sp-v2 .sp-no-meta { margin: 0 0 18px; font-size: 0.9375rem; color: var(--text-dim); }
+.sp-v2 .sp-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.sp-v2 .sp-itens li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; }
+.sp-v2 .sp-itens .sp-ico { color: rgb(var(--cor)); margin-top: 2px; }
+.sp-v2 .sp-itens strong { display: block; font-family: var(--font-head); font-size: 1.0625rem; line-height: 1.3; color: var(--text); font-weight: 600; margin: 0 0 2px; }
+.sp-v2 .sp-itens span { color: var(--text-dim); font-size: 1rem; line-height: 1.55; }
+@media (min-width: 900px) {
+  .sp-v2 .sp-faixa-dupla { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+  .sp-v2 .sp-faixa-dupla .sp-cab { position: sticky; top: 96px; margin: 0; }
+}
+
+/* ---- oferta ------------------------------------------------------ */
+.sp.sp-v2 > section.sp-oferta:not([hidden]) { display: block; }
+.sp-v2 .sp-oferta-cartao { max-width: 980px; margin: 0 auto; padding: clamp(24px, 5vw, 44px); border: 2px solid transparent; border-radius: 26px; background: linear-gradient(160deg, #0F1E43, #08101F) padding-box, linear-gradient(135deg, #4a8df8, #fbbf24) border-box; box-shadow: 0 34px 90px rgba(0,0,0,.55), 0 0 90px rgba(74,141,248,.12); display: grid; gap: 28px; }
+@media (min-width: 860px) { .sp-v2 .sp-oferta-cartao { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; } }
+.sp-v2 .sp-oferta h2 { font-size: clamp(1.5rem, 4.6vw, 2rem); }
+.sp-v2 .sp-preco-bloco { margin: 22px 0 6px; }
+.sp-v2 .sp-preco-de { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 2px; font-family: var(--font-head); color: var(--text-dim); font-size: 1.0625rem; }
+.sp-v2 .sp-preco-de s { text-decoration-color: var(--v2-ceil); text-decoration-thickness: 2px; font-variant-numeric: tabular-nums; }
+.sp-v2 .sp-preco-de span { font-family: var(--font-body); font-size: 0.9375rem; }
+.sp-v2 .sp-oferta .sp-preco { display: block; font-size: clamp(3.5rem, 15vw, 4.5rem); line-height: 1; color: #fff; }
+.sp-v2 .sp-oferta .sp-preco small { display: block; margin: 10px 0 0; font-size: 1rem; font-weight: 600; color: var(--text-dim); }
+.sp-v2 .sp-prazo { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 6px 14px; border: 1.5px dashed rgba(251,191,36,.7); border-radius: 999px; color: var(--v2-ceil); font-family: var(--font-head); font-weight: 700; font-size: 0.9375rem; }
+.sp-v2 .sp-oferta .sp-preco-nota { margin: 18px 0 0; font-size: 1rem; line-height: 1.55; color: var(--text); font-weight: 400; }
+.sp-v2 .sp-oferta .sp-ancora { margin: 12px 0 0; font-size: 1rem; line-height: 1.55; }
+.sp-v2 .sp-oferta ul.sp-checks { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 14px; color: var(--text-dim); }
+.sp-v2 .sp-checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; margin: 0; font-size: 1rem; }
+.sp-v2 .sp-checks .sp-ico { color: var(--v2-green); margin-top: 2px; }
+.sp-v2 .sp-checks strong { color: var(--text); }
+.sp-v2 .sp-oferta .sp-garantia { display: block; border: 0; margin: 0 0 22px; padding: 16px 18px; border-radius: 16px; background: rgba(251,191,36,.08); }
+.sp-v2 .sp-garantia-cab { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.sp-v2 .sp-garantia .sp-ico { width: 40px; height: 40px; padding: 8px; border: 1.5px solid rgba(251,191,36,.65); border-radius: 50%; color: var(--v2-ceil); stroke-width: 1.6; }
+.sp-v2 .sp-garantia strong { font-family: var(--font-head); font-size: 1.0625rem; line-height: 1.25; color: #fff; }
+.sp-v2 .sp-garantia p { font-size: 0.9688rem; line-height: 1.55; color: var(--text-dim); }
+.sp-v2 .sp-oferta .sp-cta { display: block; width: 100%; padding: 17px 20px; font-size: 1.125rem; }
+.sp-v2 .sp-pague { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 0; color: var(--text); font-size: 0.9688rem; }
+.sp-v2 .sp-pague .sp-ico { width: 20px; height: 20px; color: var(--v2-blue); }
+.sp-v2 .sp-oferta .sp-letra { text-align: center; margin: 10px 0 0; color: var(--text-faint); font-size: 0.8125rem; line-height: 1.5; }
+
+/* ---- fundador: assinatura junto da oferta ------------------------ */
+.sp-v2 .sp-assina { max-width: 980px; margin: 36px auto 0; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; }
+.sp-v2 .sp-assina img { width: 64px; height: 64px; padding: 15px; border-radius: 50%; border: 2px solid rgba(251,191,36,.55); background: #0F1E43; object-fit: cover; display: block; }
+.sp-v2 .sp-assina img.sp-assina-foto { padding: 0; background: #0F1E43; }
+.sp-v2 .sp-assina strong { display: block; font-family: var(--font-head); font-size: 1.0625rem; color: #fff; margin: 2px 0 4px; }
+.sp-v2 .sp-assina span { display: block; color: var(--text-dim); font-size: 0.9688rem; line-height: 1.55; }
+.sp-v2 .sp-assina .sp-origem-links { margin-top: 8px; font-size: 0.9062rem; color: var(--text-faint); }
+
+/* ---- dúvidas ("Funciona mesmo que...") --------------------------- */
+.sp-v2 .sp-objecoes { max-width: 760px; gap: 0; }
+.sp-v2 .sp-objecoes li { padding: 18px 0; border: 0; border-top: 1px solid rgba(154,167,194,.18); border-radius: 0; background: none; font-size: 1.05rem; line-height: 1.6; }
+.sp-v2 .sp-objecoes li:first-child { border-top: 0; padding-top: 0; }
+.sp-v2 .sp-objecoes li strong { color: #fff; }
+.sp-v2 .sp-rel-nota { max-width: 760px; margin: 28px 0 0; padding-left: 16px; border-left: 2px solid var(--v2-ceil); color: var(--text-dim); font-size: 1rem; line-height: 1.55; }
+
+/* ---- aviso por e-mail: faixa compacta --------------------------- */
+/* o seletor repete os :not do produtos.css para vencer o padding:0 dele sem !important */
+.sp.sp-v2 > section.sp-aviso:not(.sp-hero):not(.sp-oferta):not(.sp-continuar) { margin: 0; border: 0; border-radius: 0; background-color: var(--v2-a); padding: clamp(32px, 6vw, 52px) var(--v2-px); }
+.sp.sp-v2 > section.sp-aviso[data-tom="b"] { background-color: var(--v2-b); }
+.sp-v2 .sp-aviso-corpo { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+@media (min-width: 860px) { .sp-v2 .sp-aviso-corpo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; } }
+.sp-v2 .sp-aviso-topo { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start; }
+.sp-v2 .sp-aviso-cal { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 64px; height: 64px; padding-bottom: 8px; border-radius: 12px; background: #0F1E43; border: 1.5px solid rgba(251,191,36,.6); border-top-width: 14px; font-family: var(--font-head); font-size: 0.9375rem; font-weight: 800; color: var(--v2-ceil); font-variant-numeric: tabular-nums; }
+.sp-v2 .sp-aviso h2 { font-size: clamp(1.25rem, 4vw, 1.5rem); margin: 0 0 6px; max-width: none; }
+.sp-v2 .sp-aviso-topo p { margin: 0 0 8px; max-width: 52ch; color: var(--text-dim); font-size: 1rem; line-height: 1.55; }
+.sp-v2 .sp-aviso-topo .sp-aviso-preco { margin: 0; color: var(--text); font-family: var(--font-head); font-weight: 600; font-size: 0.9688rem; }
+.sp-v2 .sp-aviso-form { margin: 0; }
+
+/* ---- perguntas -------------------------------------------------- */
+.sp.sp-v2 > section.faq { max-width: none; }
+.sp-v2 .faq details, .sp-v2 .faq h2 { max-width: 760px; }
+.sp-v2 .faq details { border-bottom: 1px solid rgba(154,167,194,.18); padding: 4px 0; }
+.sp-v2 .faq summary { font-size: 1.0625rem; min-height: 48px; }
+.sp-v2 .faq p { font-size: 1.05rem; line-height: 1.6; }
+.sp-v2 .faq .sp-pdf-exemplo { display: inline; min-height: 0; margin: 0; padding: 0; border: 0; background: none; border-radius: 0; font-family: var(--font-body); font-weight: 600; font-size: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.sp-v2 .faq .sp-pdf-exemplo:hover { color: #8FB8FF; background: none; }
+
+/* ---- continuar / ponte --------------------------------------------- */
+.sp.sp-v2 > section.sp-continuar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; background-color: var(--v2-b); }
+.sp-v2 .sp-continuar-texto h2 { font-size: clamp(1.35rem, 4.2vw, 1.75rem); max-width: 22em; text-wrap: balance; }
+.sp-v2 .sp-continuar-texto p { font-size: 1rem; }
+.sp-v2 .sp-funil-ponte { margin: 0; padding: 32px var(--v2-px); border: 0; border-radius: 0; background: var(--v2-b); }
+.sp-v2 .sp-funil-ponte .sp-kicker { margin-bottom: 4px; }
+
+/* ---- barra fixa do celular -------------------------------------- */
+.sp-v2 ~ .sp-barra-fixa p { font-size: 0.8125rem; line-height: 1.3; }
+.sp-v2 ~ .sp-barra-fixa .sp-barra-ate { display: block; font-size: 0.75rem; color: var(--v2-ceil); font-weight: 600; margin-top: 1px; }
+
+/* ---- celular ------------------------------------------------------ */
+@media (max-width: 560px) {
+  .sp-v2 .sp-vsl-acao .sp-cta { display: block; width: 100%; }
+  .sp-v2 .sp-hero-vsl .sp-trust { flex-direction: column; align-items: center; gap: 6px; }
+  .sp-v2 .sp-no { padding-left: 40px; }
+  .sp-v2 .sp-no h3 small { display: block; margin: 2px 0 0; }
+  .sp-v2 .sp-assina { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; }
+  .sp-v2 .sp-assina img { width: 56px; height: 56px; padding: 12px; }
+  .sp-v2 .sp-assina img.sp-assina-foto { padding: 0; }
+  .sp-v2 .sp-continuar-acoes { width: 100%; }
+}
+
+/* ---- movimento: só com preferência por movimento ------------------ */
+@keyframes sp-v2-traco { to { stroke-dashoffset: 0; } }
+@keyframes sp-v2-surge { to { opacity: var(--alvo, 1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .sp-v2 .sp-curva-sobe { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sp-v2-traco 1.7s cubic-bezier(.3,.6,.2,1) .2s forwards; }
+  .sp-v2 .sp-curva-volta { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sp-v2-traco 1.2s ease-out 1.8s forwards; }
+  .sp-v2 .sp-curva-teto { --alvo: .75; opacity: 0; animation: sp-v2-surge .8s ease-out .1s forwards; }
+  .sp-v2 .sp-curva-toque { opacity: 0; animation: sp-v2-surge .4s ease-out 1.75s forwards; }
+}
+
+/* ---- contraste alto / transparência ------------------------------- */
+@media (prefers-contrast: more) {
+  .sp-v2 .sp-oferta-cartao { border-color: #4A8DF8; background: #08101F; }
+  .sp-v2 .sp-curva { opacity: .3; }
+}
+
+/* ============================================================
+   Página de texto (/produtos/mapa-do-seu-teto/): o que ela tem a mais
+   ============================================================ */
+.sp-v2 .sp-funil-ponte[data-tom="a"] { background: var(--v2-a); }
+
+/* três camadas: numerais grandes e ícone de traço, sem cartão */
+.sp-v2 .sp-leituras-3 { gap: 40px 36px; }
+.sp-v2 .sp-leitura { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.sp-v2 .sp-camada-topo { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 6px; }
+.sp-v2 .sp-camada-num { font-family: var(--font-head); font-weight: 800; font-size: clamp(3rem, 12vw, 3.75rem); line-height: 1; letter-spacing: -0.04em; color: var(--v2-blue); font-variant-numeric: tabular-nums; }
+.sp-v2 .sp-camada-topo .sp-ico { width: 30px; height: 30px; color: var(--text-dim); margin-bottom: 6px; }
+.sp-v2 .sp-camada-nome { margin: 0 0 12px; padding-top: 10px; border-top: 2px solid rgba(74,141,248,.5); font-family: var(--font-head); font-weight: 700; font-size: 0.9375rem; color: var(--text-dim); }
+.sp-v2 .sp-leitura h3 { font-size: 1.25rem; margin: 0 0 8px; }
+.sp-v2 .sp-leitura p:not(.sp-camada-nome) { font-size: 1.05rem; line-height: 1.6; }
+
+/* fundador: citação maior e mais respirada */
+.sp-v2 .sp-origem { max-width: 760px; margin: 8px 0 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.sp-v2 .sp-origem::before { content: "\201C"; position: static; display: block; height: 3.2rem; margin: 0 0 4px; font-family: var(--font-head); font-size: 6rem; line-height: .9; color: var(--v2-ceil); opacity: .55; }
+.sp-v2 .sp-origem p { font-size: clamp(1.15rem, 3.8vw, 1.375rem); line-height: 1.6; margin: 0 0 20px; color: var(--text); }
+.sp-v2 .sp-origem p.sp-origem-virada { font-size: clamp(1.3rem, 4.4vw, 1.75rem); line-height: 1.4; letter-spacing: -0.015em; color: #fff; }
+.sp-v2 .sp-origem .sp-origem-assinatura { margin: 28px 0 0; padding-top: 0; border-top: 0; gap: 16px; font-size: 0.9688rem; }
+.sp-v2 .sp-origem-assinatura img { width: 56px; height: 56px; flex: 0 0 56px; padding: 13px; border-radius: 50%; border: 2px solid rgba(251,191,36,.55); background: #0F1E43; object-fit: cover; margin-top: 0; }
+.sp-v2 .sp-origem-bio strong { font-size: 1.0625rem; color: #fff; }
+.sp-v2 .sp-origem-bio .sp-origem-links { font-size: 0.9062rem; }
+
+/* superfícies sem borda: o contraste de tom separa as partes */
+.sp-v2 .sp-externo-item, .sp-v2 .sp-cartao, .sp-v2 .sp-passos li, .sp-v2 .sp-kit-item, .sp-v2 .sp-etapas-pagina li, .sp-v2 .sp-graf-card, .sp-v2 .sp-graf-trava-card { border: 0; box-shadow: none; background: rgba(255,255,255,.04); border-radius: 18px; }
+.sp-v2 .sp-graf-trava-card { margin-top: 44px; }
+.sp-v2 .sp-kit-bloco { margin: 40px 0 0; padding: 0; border: 0; background: none; }
+.sp-v2 .sp-kit-titulo { font-size: 1.375rem; }
+.sp-v2 .sp-kit-tag, .sp-v2 .sp-graf-num { letter-spacing: 0; text-transform: none; font-size: 0.875rem; color: var(--text-dim); }
+.sp-v2 .sp-externo-item p, .sp-v2 .sp-kit-item p, .sp-v2 .sp-passos p, .sp-v2 .sp-cartao li, .sp-v2 .sp-etapas-pagina p { font-size: 1rem; line-height: 1.6; }
+.sp-v2 .sp-externo-item strong, .sp-v2 .sp-cartao h3 { color: #fff; }
+.sp-v2 .sp-cartao .sp-kicker { color: var(--text-dim); }
+.sp-v2 .sp-cena { border-left-color: rgba(251,191,36,.6); }
+.sp-v2 .sp-cena p { font-size: 1.1875rem; }
+.sp-v2 .sp-linha-solta { margin: 0 0 8px; }
+.sp-v2 .sp-calc { background: linear-gradient(180deg, #0F1E43, #0A1224); border: 0; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(74,141,248,.22); }
+.sp-v2 .sp-hero h1 { font-size: clamp(1.875rem, 6.4vw, 3rem); text-shadow: 0 2px 26px rgba(6,9,15,.85); }
+.sp-v2 .sp-hero .sp-lede { font-size: 1.05rem; line-height: 1.6; }
+@media (min-width: 861px) { .sp-v2 .sp-hero { align-items: center; } }
+
+/* Página de destino de anúncio: sem menu (cada link é uma saída) e cabeçalho de uma linha só. */
+.sp-v2-pagina .header-nav { display: none; }
+.sp-v2-pagina header.top { padding-top: 0; padding-bottom: 0; }
+.sp-v2-pagina header.top > .wrap { min-height: 48px; }
+.sp-v2-pagina header.top .brand { min-height: 0; }
+.sp-v2-pagina header.top .brand img { height: 32px; width: auto; }
+.sp-v2-pagina .sp.sp-v2 > section.sp-faixa.sp-topo.sp-topo { padding-top: 22px; }
+@media (min-width: 900px) { .sp-v2-pagina .sp.sp-v2 > section.sp-faixa.sp-topo.sp-topo { padding-top: 48px; } }

@@ -829,10 +829,18 @@ console.log(JSON.stringify({{ estadoVazio, estadoIgual, estadoGap, bloqueouSubmi
                     self.assertIsNotNone(href)
                     self.assertRegex(href.group(1).replace("&amp;", "&"), UTM_CHECKOUT_RE)
 
-        # Híbrida traz Kit 2x2 (4 ferramentas), motor 3 camadas e 4 casos de exemplo.
-        self.assertIn("sp-kit-grid-2", hibrida)
-        self.assertIn("sp-leituras-3", hibrida)
-        self.assertIn("FALTA REAL DE CAIXA", hibrida)
+        # Híbrida enxuta: o vídeo já mostra as três camadas e os casos. Ela fica com a linha do tempo de
+        # 90 dias, a oferta e a assinatura do fundador; o exemplo vira a primeira pergunta da FAQ.
+        for trecho in ("sp-leituras-3", "sp-kit-grid-2", "data-abas", "sp-pdf-preview", 'id="origem"', 'id="exemplo"'):
+            self.assertNotIn(trecho, hibrida)
+        for trecho in ("sp-v2", "sp-linha", "sp-assina", "Como é o relatório na prática?", "Ver o PDF de exemplo", 'id="funciona-mesmo"'):
+            self.assertIn(trecho, hibrida)
+        self.assertLess(hibrida.index("data-oferta"), hibrida.index('id="funciona-mesmo"'))
+        # A -vsl e a de texto também levam o exemplo na FAQ; os casos em abas e as prévias do PDF saíram da de texto.
+        for html in (vsl, texto):
+            self.assertIn("Como é o relatório na prática?", html)
+            self.assertNotIn("data-abas", html)
+            self.assertNotIn("sp-pdf-preview", html)
 
         # Catálogo sem travessão e com o 8º padrão delegar-sem-olhar.
         self.assertIn('"delegar-sem-olhar"', self.catalog)

@@ -34,12 +34,15 @@ def blocos(html: str) -> list[str]:
 
 
 class BlocoNaPaginaTests(unittest.TestCase):
-    def test_duas_vezes_por_pagina_depois_da_oferta_e_antes_do_rodape(self) -> None:
+    def test_bloco_na_pagina_depois_da_oferta_e_antes_do_rodape(self) -> None:
+        # A híbrida (vídeo + detalhes) tem um só bloco, logo depois das objeções; a -vsl e a de texto
+        # mantêm dois (um depois da oferta, outro como último conteúdo antes de fechar o main).
+        esperado = {"mapa-do-seu-teto": 2, "mapa-do-seu-teto-video": 1, "mapa-do-seu-teto-vsl": 2}
         for slug in PAGINAS:
             with self.subTest(pagina=slug):
                 html = pagina(slug)
                 achados = blocos(html)
-                self.assertEqual(2, len(achados))
+                self.assertEqual(esperado[slug], len(achados))
                 primeiro = html.index('<section class="sp-aviso"')
                 segundo = html.rindex('<section class="sp-aviso"')
                 oferta = html.index("data-oferta")
@@ -47,8 +50,11 @@ class BlocoNaPaginaTests(unittest.TestCase):
                 self.assertLess(html.index("<h1"), primeiro)
                 self.assertLess(segundo, html.index("</main>"))
                 self.assertLess(html.index("</main>"), html.index("<footer>"))
-                # O segundo é o último conteúdo da página, logo antes de fechar o main.
-                self.assertRegex(html[segundo:], r"(?s)^<section class=\"sp-aviso\".*?</section>\s*</main>")
+                if esperado[slug] == 2:
+                    # O segundo é o último conteúdo da página, logo antes de fechar o main.
+                    self.assertRegex(html[segundo:], r"(?s)^<section class=\"sp-aviso\".*?</section>\s*</main>")
+                else:
+                    self.assertEqual(primeiro, segundo)
 
     def test_campos_consentimento_e_isca(self) -> None:
         for slug in PAGINAS:
