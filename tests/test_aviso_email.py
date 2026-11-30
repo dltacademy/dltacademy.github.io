@@ -92,7 +92,7 @@ class BlocoNaPaginaTests(unittest.TestCase):
                 html = pagina(slug)
                 ids = re.findall(r'\bid="([^"]+)"', html)
                 self.assertEqual(len(ids), len(set(ids)), "ids repetidos")
-                self.assertIn('<script src="/produtos/aviso.js" defer></script>', html)
+                self.assertIn('<script src="/produtos/aviso.js?v=20261130b" defer></script>', html)
                 self.assertLess(html.index("/produtos/aviso.js"), html.index("</body>"))
 
     def test_csp_libera_o_worker_so_nas_tres_paginas_do_mapa(self) -> None:
@@ -240,6 +240,7 @@ class CapturaTests(unittest.TestCase):
             {
                 "email": "pessoa@exemplo.com",
                 "consentimento": True,
+                "consentimento_versao": "aviso-2026-11-30-v2",
                 "produto": "teto-avancado",
                 "utm": {"utm_source": "meta", "utm_medium": "cpc", "utm_campaign": "teto", "utm_content": "v1", "utm_term": "t"},
                 "pagina": "/produtos/mapa-do-seu-teto-video/",
