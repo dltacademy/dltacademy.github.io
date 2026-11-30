@@ -879,8 +879,14 @@ console.log(JSON.stringify({{ estadoVazio, estadoIgual, estadoGap, bloqueouSubmi
         # Na só-vídeo, todo botão espera o preço; na híbrida, a barra aparece também ao rolar.
         self.assertIn("data-barra-fixa data-vsl-cta>", vsl)
         self.assertIn("data-barra-fixa data-vsl-cta-leitura>", hibrida)
-        # A híbrida mantém a prova: casos em abas, prévias do PDF, origem e objeções.
-        for trecho in ("data-abas", "sp-pdf-preview", 'id="origem"', 'id="funciona-mesmo"'):
+        # Padrão v2 do Mapa (30/11): a híbrida não repete o vídeo; leva linha do tempo, oferta
+        # assinada, objeções, FAQ com o relatório na prática (e o PDF) e a ponte para o Mapa.
+        for html in (vsl, hibrida):
+            self.assertIn("/produtos/mapa-v2.css", html)
+            self.assertIn('class="sp sp-v2"', html)
+            self.assertIn('data-cta-segundos="563"', html)
+        for trecho in ("sp-linha", "sp-assina", 'id="funciona-mesmo"', "Como é o relatório na prática?",
+                       "exemplo-relatorio-decisao-fria.pdf", "sp-funil-ponte"):
             self.assertIn(trecho, hibrida)
 
     def test_decisao_fria_sem_promessa_que_o_produto_nao_cumpre(self):
