@@ -241,3 +241,10 @@
 .sp-v2-pagina header.top .brand img { height: 32px; width: auto; }
 .sp-v2-pagina .sp.sp-v2 > section.sp-faixa.sp-topo.sp-topo { padding-top: 22px; }
 @media (min-width: 900px) { .sp-v2-pagina .sp.sp-v2 > section.sp-faixa.sp-topo.sp-topo { padding-top: 48px; } }
+
+/* Público e "o que é" no topo; bloco curto "Para quem é" (01/12/2026). */
+.sp-v2 .sp-oque { max-width: 640px; margin: 10px auto 0; font-size: .98rem; line-height: 1.55; color: rgba(226,232,244,.82); }
+.sp-v2 .sp-oque strong { color: #fff; }
+.sp-v2 .sp-paraquem h2 { margin-bottom: 14px; }
+.sp-v2 .sp-paraquem-nao { max-width: 760px; margin: 14px auto 0; font-size: .95rem; color: rgba(226,232,244,.7); }
+@media (max-width: 560px) { .sp-v2 .sp-oque { font-size: .88rem; margin-top: 6px; } }
