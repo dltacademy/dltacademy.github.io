@@ -94,7 +94,10 @@
     });
   }
 
-  var cards = entries.map(function (entry) {
+  // Os cartões já vêm no HTML (scripts/listas_estaticas.py), para o buscador e para quem
+  // está sem JavaScript; aqui só se reaproveitam. Sem eles no HTML, monta como antes.
+  var prerendered = Array.prototype.slice.call(mount.querySelectorAll(".catalog-card"));
+  var cards = prerendered.length ? prerendered : entries.map(function (entry) {
     var card = createCard(entry);
     mount.appendChild(card);
     return card;
