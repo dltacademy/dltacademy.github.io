@@ -261,6 +261,14 @@ class PageContractTests(unittest.TestCase):
             with self.subTest(page=self.label(path), noindex=noindex):
                 self.assertEqual(0 if noindex else 1, locs.count(PARSED[path].canonical))
 
+    def test_every_sitemap_url_has_a_lastmod(self) -> None:
+        # Sem lastmod o buscador não sabe o que mudou e revisita no escuro.
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for block in re.findall(r"<url>(.*?)</url>", sitemap, re.DOTALL):
+            loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", block).group(1)
+            with self.subTest(url=loc):
+                self.assertRegex(block, r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>")
+
     def test_redirect_pages_point_somewhere_real(self) -> None:
         for path in PAGES:
             if not PARSED[path].refresh:
