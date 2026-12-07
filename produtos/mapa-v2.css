@@ -1,8 +1,8 @@
 /* ============================================================
-   Mapa do seu Teto: visual v2 das três páginas de venda.
-   Carregado só por /produtos/mapa-do-seu-teto/, -video/ e -vsl/, depois de
-   produtos.css. Tudo vive sob .sp-v2 (classe do <main>), então o Decisão Fria
-   e A Carteira Aguenta? continuam exatamente como estavam.
+   Visual v2 das páginas de venda (nasceu no Mapa do seu Teto).
+   Carregado pelas páginas do Mapa, do Decisão Fria e do A Carteira Aguenta?,
+   depois de produtos.css. Tudo vive sob .sp-v2 (classe do <main>): página
+   sem essa classe continua exatamente como estava.
 
    Identidade: a curva da marca em vídeo. Verde só na subida, âmbar = o limite
    (a linha do teto), azul = a trava. Superfícies alternadas, sem cartão com
