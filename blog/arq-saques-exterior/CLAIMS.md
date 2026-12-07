@@ -22,6 +22,7 @@ A comparação usa somente as opções pessoais básicas gratuitas para clientes
 | Revolut planos pagos | franquias oficiais de saque de R$ 2.000 no Plus, R$ 3.000 no Premium, R$ 6.000 no Metal e R$ 14.000 no exterior no Ultra | 05/09/2026 |
 | ATM e DCC | valores variáveis; campos editáveis na calculadora | revisar após novos testes |
 | Promoção ARQ | em 29/07/2026 o convite mostrava US$ 10 após US$ 150 em gastos elegíveis no primeiro mês | antes de cada divulgação |
+| Investimento em ações ARQ | ações e ETFs dos EUA no mesmo app; no plano Standard, taxa de conversão de 0,2% do volume por compra ou venda, mínimo de US$ 1 por operação (contas brasileiras desde 15/09/2026); distribuição a investidores brasileiros pela Oslo Capital DTVM (central de ajuda da ARQ, "What fees apply to my trading account", atualizada em 29/10/2026) | antes de cada divulgação |
 
 ## Regra da calculadora
 
