@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="A Carteira Aguenta?, relatório da sua carteira da DLT Academy">
+  <defs>
+    <radialGradient id="glowBlue" cx="18%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#1E4FD8" stop-opacity="0.44"></stop>
+      <stop offset="100%" stop-color="#1E4FD8" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="84%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.12"></stop>
+      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7FB2FF"></stop>
+      <stop offset="65%" stop-color="#1E4FD8"></stop>
+      <stop offset="100%" stop-color="#38BDF8"></stop>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F1A34"></stop>
+      <stop offset="100%" stop-color="#0A1120"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#06090F"></rect>
+  <rect width="1200" height="630" fill="url(#glowBlue)"></rect>
+  <rect width="1200" height="630" fill="url(#glowGreen)"></rect>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#rule)"></rect>
+
+  <rect x="76" y="74" width="430" height="42" rx="21" fill="#1E4FD8" fill-opacity="0.18" stroke="#4A8DF8" stroke-opacity="0.48"></rect>
+  <text x="102" y="102" font-family="Sora, 'Trebuchet MS', sans-serif" font-size="17" font-weight="700" letter-spacing="1.8" fill="#8FBBFF">RELATÓRIO DA SUA CARTEIRA</text>
+
+  <text font-family="Sora, 'Trebuchet MS', sans-serif" font-size="60" font-weight="700" letter-spacing="-1.4" fill="#E8EDF7">
+    <tspan x="76" y="216">A Carteira</tspan>
+    <tspan x="76" y="286">Aguenta?</tspan>
+  </text>
+
+  <text font-family="Manrope, 'Trebuchet MS', sans-serif" font-size="26" font-weight="500" fill="#B8C4DB">
+    <tspan x="76" y="346">O teste de queda da</tspan>
+    <tspan x="76" y="382">carteira inteira</tspan>
+  </text>
+
+  <text x="76" y="440" font-family="Manrope, 'Trebuchet MS', sans-serif" font-size="20" font-weight="600" fill="#7FB2FF">Veredito · o que cai junto · o que fica preso</text>
+
+  <!-- Painel: o que fica de pé em cada parte da carteira -->
+  <rect x="656" y="88" width="468" height="364" rx="24" fill="url(#cardBg)" stroke="#1E2C4E" stroke-width="2"></rect>
+  <text x="688" y="128" font-family="Sora, 'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#9AA7C2">TESTE DE QUEDA EM CÓDIGO</text>
+
+  <text x="688" y="168" font-family="Manrope, 'Trebuchet MS', sans-serif" font-size="15" font-weight="600" fill="#B8C4DB">Parte segura · não cai</text>
+  <rect x="688" y="178" width="404" height="22" rx="8" fill="#1E2C4E"></rect>
+  <rect x="688" y="178" width="346" height="22" rx="8" fill="#4ADE80"></rect>
+
+  <text x="688" y="228" font-family="Manrope, 'Trebuchet MS', sans-serif" font-size="15" font-weight="600" fill="#B8C4DB">Renda variável · queda de 30%</text>
+  <rect x="688" y="238" width="404" height="22" rx="8" fill="#1E2C4E"></rect>
+  <rect x="688" y="238" width="283" height="22" rx="8" fill="#4ADE80"></rect>
+  <rect x="975" y="238" width="117" height="22" rx="8" fill="#F87171" fill-opacity="0.85"></rect>
+
+  <text x="688" y="288" font-family="Manrope, 'Trebuchet MS', sans-serif" font-size="15" font-weight="600" fill="#B8C4DB">Alto risco · queda de 80%</text>
+  <rect x="688" y="298" width="404" height="22" rx="8" fill="#1E2C4E"></rect>
+  <rect x="688" y="298" width="81" height="22" rx="8" fill="#4ADE80"></rect>
+  <rect x="773" y="298" width="319" height="22" rx="8" fill="#F87171" fill-opacity="0.85"></rect>
+
+  <text x="688" y="368" font-family="Sora, 'Trebuchet MS', sans-serif" font-size="22" font-weight="700" fill="#4ADE80">de pé: R$ 61.500</text>
+  <text x="1092" y="368" text-anchor="end" font-family="Sora, 'Trebuchet MS', sans-serif" font-size="22" font-weight="700" fill="#F87171">cai: R$ 38.500</text>
+  <text x="1092" y="428" text-anchor="end" font-family="Manrope, 'Trebuchet MS', sans-serif" font-size="14" font-weight="600" fill="#7C8AA6">AGUENTA · AJUSTE · FRÁGIL · QUEBRA</text>
+
+  <!-- Rodapé da marca -->
+  <rect x="76" y="494" width="1048" height="1" fill="#1E2C4E"></rect>
+  <rect x="76" y="524" width="52" height="52" rx="14" fill="#1E4FD8" fill-opacity="0.18" stroke="#4A8DF8" stroke-opacity="0.45"></rect>
+  <text x="102" y="558" text-anchor="middle" font-family="Sora, 'Trebuchet MS', sans-serif" font-size="21" font-weight="700" fill="#8FBBFF">CA</text>
+  <text x="146" y="558" font-family="Sora, 'Trebuchet MS', sans-serif" font-size="24" font-weight="700" letter-spacing="3.2" fill="#E8EDF7">DLT ACADEMY</text>
+  <text x="1124" y="558" text-anchor="end" font-family="Manrope, 'Trebuchet MS', sans-serif" font-size="20" font-weight="600" fill="#7C8AA6">dlt.academy/produtos/carteira-aguenta/</text>
+</svg>

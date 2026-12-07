@@ -15,6 +15,9 @@
 //   [data-enxame]       nós de agentes acendendo sobre o caso, animado
 //   [data-teto-graficos] dois gráficos animados da linha de resistência
 //                       no Mapa do seu Teto (estagnação e queda no pico)
+//   [data-df-limites]   os três limites em código do Decisão Fria
+//   [data-carteira-queda] o teste de queda da carteira fictícia do
+//                       A Carteira Aguenta? (o que fica de pé e o que cai)
 //   [data-barra-fixa]   barra de compra no celular, escondida no topo,
 //                       perto da oferta e no rodapé
 //   botões de compra    os links para relatorio.dlt.academy/comprar/ herdam
@@ -525,7 +528,7 @@
     const reduzido = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const repetir = raiz.querySelector("[data-graf-repetir]");
     const pausar = raiz.querySelector("[data-graf-pausar]");
-    const repeteAuto = raiz.hasAttribute("data-teto-graficos") || raiz.hasAttribute("data-df-limites");
+    const repeteAuto = raiz.hasAttribute("data-teto-graficos") || raiz.hasAttribute("data-df-limites") || raiz.hasAttribute("data-carteira-queda");
     let pausado = false;
     let visivel = false;
     let timer = null;
@@ -611,12 +614,30 @@
     }
   }
 
+  /**
+   * O que faz: Avisa o Pixel (evento SaidaProtocolo) quando alguém clica num link das páginas de produto para um protocolo gratuito.
+   * Por quê: A ponte para o grátis é a última quebra de objeção, mas o protocolo não carrega o Pixel; sem este evento, a parte do tráfego pago que sai por ali não aparece em lugar nenhum.
+   * Erro e ataque: Sem fbq (Pixel desligado ou bloqueado), sem addEventListener ou com alvo sem link, não faz nada; só conta links internos que começam por /protocolos/ e manda o caminho, sem query nem dado da pessoa.
+   * Prova: tests/test_paid_reports.py (test_saida_para_o_protocolo_vira_evento_do_pixel).
+   */
+  function marcarSaidaProtocolo() {
+    if (typeof document.addEventListener !== "function") return;
+    document.addEventListener("click", (ev) => {
+      const alvo = ev && ev.target;
+      const a = alvo && typeof alvo.closest === "function" ? alvo.closest('a[href^="/protocolos/"]') : null;
+      if (!a || typeof window.fbq !== "function") return;
+      const destino = String(a.getAttribute("href") || "").split(/[?#]/)[0];
+      window.fbq("trackCustom", "SaidaProtocolo", { destino });
+    });
+  }
+
   repassarUtm();
+  marcarSaidaProtocolo();
   document.querySelectorAll("[data-calc-limite]").forEach(calculadora);
   document.querySelectorAll("[data-calc-queda]").forEach(testeDeQueda);
   document.querySelectorAll("[data-calc-teto]").forEach(testeTeto);
   document.querySelectorAll("[data-enxame]").forEach(enxame);
-  document.querySelectorAll("[data-teto-graficos], [data-teto-blindagem], [data-df-limites]").forEach(graficosTeto);
+  document.querySelectorAll("[data-teto-graficos], [data-teto-blindagem], [data-df-limites], [data-carteira-queda]").forEach(graficosTeto);
   document.querySelectorAll("[data-abas]").forEach(abas);
   document.querySelectorAll("[data-medidor]").forEach((el) => { if (!el.closest("[hidden]")) encher(el); });
   document.querySelectorAll("[data-barra-fixa]").forEach(barraFixa);

@@ -115,6 +115,42 @@ console.log(JSON.stringify({
             json.loads(proc.stdout),
         )
 
+    def test_saida_para_o_protocolo_vira_evento_do_pixel(self):
+        produtos_js = str(self.root / "produtos/produtos.js")
+        script = f"""
+const fs = require("node:fs");
+const codigo = fs.readFileSync({json.dumps(produtos_js)}, "utf8");
+function rodar(href, comPixel = true) {{
+  const eventos = [];
+  let ouvinte = null;
+  global.window = {{ location: {{ search: "" }} }};
+  if (comPixel) global.window.fbq = (...args) => eventos.push(args);
+  global.requestAnimationFrame = (fn) => fn();
+  global.document = {{
+    body: {{ onbeforematch: null }},
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener(tipo, fn) {{ if (tipo === "click") ouvinte = fn; }},
+  }};
+  eval(codigo);
+  const link = {{ getAttribute: () => href }};
+  const alvo = {{ closest: (sel) => (sel === 'a[href^="/protocolos/"]' && href.startsWith("/protocolos/") ? link : null) }};
+  ouvinte({{ target: alvo }});
+  return eventos;
+}}
+console.log(JSON.stringify({{
+  protocolo: rodar("/protocolos/teto-financeiro/?utm_source=x#topo"),
+  outro: rodar("/produtos/mapa-do-seu-teto/"),
+  semPixel: rodar("/protocolos/teto-financeiro/", false),
+}}));
+"""
+        proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+        out = json.loads(proc.stdout)
+        self.assertEqual([["trackCustom", "SaidaProtocolo", {"destino": "/protocolos/teto-financeiro/"}]], out["protocolo"])
+        self.assertEqual([], out["outro"])
+        self.assertEqual([], out["semPixel"])
+
     def test_botoes_de_compra_herdam_utm_da_visita(self):
         produtos_js = str(self.root / "produtos/produtos.js")
         script = f"""
@@ -450,9 +486,9 @@ console.log(link.href);
             "termos/index.html": "2026-11-27",
             "privacidade/index.html": "2026-11-29",
             "js/paid-reports.js": None,
-            "produtos/decisao-fria/index.html": "2026-11-30",
-            "produtos/carteira-aguenta/index.html": "2026-11-26",
-            "produtos/mapa-do-seu-teto/index.html": "2026-11-29",
+            "produtos/decisao-fria/index.html": "2026-12-06",
+            "produtos/carteira-aguenta/index.html": "2026-12-06",
+            "produtos/mapa-do-seu-teto/index.html": "2026-12-06",
             "produtos/mapa-do-seu-teto-vsl/index.html": "2026-11-29",
             "produtos/mapa-do-seu-teto-video/index.html": "2026-11-29",
         }
@@ -907,6 +943,37 @@ console.log(JSON.stringify({{ estadoVazio, estadoIgual, estadoGap, bloqueouSubmi
         pagina = (self.root / "produtos/decisao-fria/index.html").read_text(encoding="utf-8")
         self.assertIn("art. 49", pagina)
         self.assertIn("casos de teste", pagina)
+
+    def test_variante_historia_do_mapa_abre_pela_origem_e_mede_a_parte(self):
+        """A variante de teste para tráfego orgânico abre pela história do fundador (TF-HIST),
+        fica fora do índice, tem URL e UTM próprias e mantém a mesma oferta da página de texto."""
+        historia = (self.root / "produtos/mapa-do-seu-teto-historia/index.html").read_text(encoding="utf-8")
+        texto = (self.root / "produtos/mapa-do-seu-teto/index.html").read_text(encoding="utf-8")
+        cabeca = historia.split("</head>")[0]
+        self.assertIn('<meta name="robots" content="noindex, follow">', cabeca)
+        self.assertIn('<link rel="canonical" href="https://dlt.academy/produtos/mapa-do-seu-teto-historia/">', cabeca)
+        self.assertIn('"url": "https://dlt.academy/produtos/mapa-do-seu-teto-historia/"', cabeca)
+        self.assertNotIn("mapa-do-seu-teto-historia", (self.root / "sitemap.xml").read_text(encoding="utf-8"))
+        # Prévia própria: no Telegram a imagem do link é metade do post, e o teste mede a abertura.
+        self.assertIn('<meta property="og:image" content="https://dlt.academy/produtos/mapa-do-seu-teto-historia/og-image.png">', cabeca)
+        self.assertIn('<meta name="twitter:image" content="https://dlt.academy/produtos/mapa-do-seu-teto-historia/og-image.png">', cabeca)
+        h1 = re.search(r"<h1>(.*?)</h1>", historia, re.S).group(1)
+        self.assertIn("Construí patrimônio para não precisar mais trabalhar. Duas vezes.", h1)
+        # A origem vem logo depois do topo, antes da cena do teto.
+        self.assertLess(historia.index('aria-labelledby="origem"'), historia.index('aria-labelledby="teto-cena"'))
+        self.assertEqual(1, historia.count('aria-labelledby="origem"'))
+        # Botões de compra com utm_medium próprio; nenhum resto da página de texto.
+        compras = re.findall(r'href="(https://relatorio\.dlt\.academy/comprar/[^"]+)"', historia)
+        self.assertEqual(len(re.findall(r'href="https://relatorio\.dlt\.academy/comprar/', texto)), len(compras))
+        for href in compras:
+            self.assertIn("utm_medium=pagina-de-vendas-historia&amp;", href)
+        # A oferta é a mesma da página de texto (o teste mede só a abertura).
+        oferta = lambda h: h.split("data-oferta>")[1].split("</section>")[0].replace("pagina-de-vendas-historia", "pagina-de-vendas")
+        self.assertEqual(oferta(texto), oferta(historia))
+        # Tons das faixas alternam do topo até a oferta.
+        tons = re.findall(r'<section class="sp-faixa (sp-tom-[ab])', historia.split("data-oferta")[0])
+        for a, b in zip(tons, tons[1:]):
+            self.assertNotEqual(a, b)
 
     def test_hibrida_teto_conversao_bonus_e_utm_interno(self):
         """A página híbrida do Mapa ancora abaixo do vídeo em #recebe, lista o bônus pós-ciclo

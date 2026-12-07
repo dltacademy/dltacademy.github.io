@@ -16,7 +16,7 @@ import sys
 # 2026-11-19: no restante do portal, script, estilo, fonte e conexão vêm só do
 # próprio site. Apenas as páginas de oferta em produtos/*/index.html podem usar
 # a CSP explícita do Meta Pixel (sem unsafe-inline nem outros hosts).
-# 2026-11-29: as três páginas do Mapa do seu Teto também liberam o fetch do aviso
+# 2026-11-29: as páginas do Mapa do seu Teto também liberam o fetch do aviso
 # por e-mail ao Worker (relatorio.dlt.academy), e só elas.
 SECURITY_POLICY_VERSION = "2026-11-29"
 
@@ -46,10 +46,10 @@ SALES_PAGE_CSP = {
     "media-src": "'self' https://video.dlt.academy",
 }
 
-# As três páginas do Mapa do seu Teto chamam o Worker do aviso por e-mail
+# As páginas do Mapa do seu Teto (texto, híbrida, VSL e história) chamam o Worker do aviso por e-mail
 # (produtos/aviso.js): o mesmo conjunto das páginas de oferta, mais o host do Worker
 # em connect-src. Nenhuma outra página de oferta recebe esse host.
-PAGINAS_COM_AVISO = {"mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl"}
+PAGINAS_COM_AVISO = {"mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl", "mapa-do-seu-teto-historia"}
 SALES_PAGE_CSP_COM_AVISO = {
     **SALES_PAGE_CSP,
     "connect-src": "'self' https://relatorio.dlt.academy https://www.facebook.com https://connect.facebook.net",

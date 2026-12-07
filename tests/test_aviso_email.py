@@ -21,7 +21,7 @@ sys.path.insert(0, str(RAIZ))
 
 from security_check import PAGINAS_COM_AVISO, SALES_PAGE_CSP, SALES_PAGE_CSP_COM_AVISO, check_html  # noqa: E402
 
-PAGINAS = ("mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl")
+PAGINAS = ("mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl", "mapa-do-seu-teto-historia")
 WORKER = "https://relatorio.dlt.academy"
 
 
@@ -37,7 +37,7 @@ class BlocoNaPaginaTests(unittest.TestCase):
     def test_bloco_na_pagina_depois_da_oferta_e_antes_do_rodape(self) -> None:
         # A híbrida (vídeo + detalhes) tem um só bloco, logo depois das objeções; a -vsl e a de texto
         # mantêm dois (um depois da oferta, outro como último conteúdo antes de fechar o main).
-        esperado = {"mapa-do-seu-teto": 2, "mapa-do-seu-teto-video": 1, "mapa-do-seu-teto-vsl": 2}
+        esperado = {"mapa-do-seu-teto": 2, "mapa-do-seu-teto-video": 1, "mapa-do-seu-teto-vsl": 2, "mapa-do-seu-teto-historia": 2}
         for slug in PAGINAS:
             with self.subTest(pagina=slug):
                 html = pagina(slug)
@@ -109,7 +109,7 @@ class BlocoNaPaginaTests(unittest.TestCase):
                 self.assertNotIn(WORKER, outra.read_text(encoding="utf-8").split("</head>")[0])
 
     def test_checker_aceita_o_host_do_worker_so_nas_paginas_do_mapa(self) -> None:
-        self.assertEqual({"mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl"}, set(PAGINAS_COM_AVISO))
+        self.assertEqual({"mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl", "mapa-do-seu-teto-historia"}, set(PAGINAS_COM_AVISO))
         csp = "; ".join(f"{k} {v}" for k, v in SALES_PAGE_CSP_COM_AVISO.items())
         cabeca = f'<meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="referrer" content="no-referrer">'
         html = f"<!doctype html><html><head>{cabeca}</head><body><p>x</p></body></html>"

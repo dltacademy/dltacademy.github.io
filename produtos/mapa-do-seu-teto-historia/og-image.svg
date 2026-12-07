@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Construí patrimônio duas vezes e perdi as duas: a história por trás de O Mapa do seu Teto, DLT Academy">
+  <defs>
+    <radialGradient id="glowBlue" cx="18%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#1E4FD8" stop-opacity="0.44"></stop>
+      <stop offset="100%" stop-color="#1E4FD8" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="84%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.16"></stop>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7FB2FF"></stop>
+      <stop offset="65%" stop-color="#1E4FD8"></stop>
+      <stop offset="100%" stop-color="#FBBF24"></stop>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F1A34"></stop>
+      <stop offset="100%" stop-color="#0A1120"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#06090F"></rect>
+  <rect width="1200" height="630" fill="url(#glowBlue)"></rect>
+  <rect width="1200" height="630" fill="url(#glowAmber)"></rect>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#rule)"></rect>
+
+  <rect x="76" y="74" width="440" height="42" rx="21" fill="#1E4FD8" fill-opacity="0.18" stroke="#4A8DF8" stroke-opacity="0.48"></rect>
+  <text x="102" y="102" font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="17" font-weight="700" letter-spacing="1.8" fill="#8FBBFF">A HISTÓRIA POR TRÁS DO MAPA</text>
+
+  <text font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.1" fill="#E8EDF7">
+    <tspan x="76" y="200">Construí patrimônio</tspan>
+    <tspan x="76" y="256">duas vezes.</tspan>
+    <tspan x="76" y="312" fill="#FBBF24">E perdi as duas.</tspan>
+  </text>
+
+  <text font-family="Manrope, &#39;Trebuchet MS&#39;, sans-serif" font-size="25" font-weight="500" fill="#B8C4DB">
+    <tspan x="76" y="370">Logo depois dos melhores resultados.</tspan>
+  </text>
+
+  <text x="76" y="440" font-family="Manrope, &#39;Trebuchet MS&#39;, sans-serif" font-size="20" font-weight="600" fill="#7FB2FF">O Mapa do seu Teto · 3 cenas reais · 3 travas</text>
+
+  <!-- Painel da curva: formação do teto + trava + rompimento -->
+  <rect x="656" y="88" width="468" height="364" rx="24" fill="url(#cardBg)" stroke="#1E2C4E" stroke-width="2"></rect>
+  <text x="688" y="128" font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#9AA7C2">FORMAÇÃO DO TETO → ROMPIMENTO</text>
+
+  <!-- Novo patamar acima do teto -->
+  <line x1="688" y1="184" x2="1092" y2="184" stroke="#4ADE80" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 8"></line>
+  <text x="1092" y="174" text-anchor="end" font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#4ADE80">NOVO PATAMAR</text>
+
+  <!-- Linha do teto antigo -->
+  <line x1="688" y1="264" x2="1092" y2="264" stroke="#FBBF24" stroke-opacity="0.72" stroke-width="3" stroke-dasharray="10 8"></line>
+  <text x="688" y="252" font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#FBBF24">TETO ANTIGO</text>
+
+  <!-- Média antiga -->
+  <line x1="688" y1="364" x2="1092" y2="364" stroke="#1E2C4E" stroke-width="2"></line>
+  <text x="688" y="388" font-family="Manrope, &#39;Trebuchet MS&#39;, sans-serif" font-size="14" font-weight="600" fill="#7C8AA6">Média antiga</text>
+
+  <!-- Curva batendo e devolvendo -->
+  <polyline points="692,360 742,324 786,268" fill="none" stroke="#4ADE80" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+  <polyline points="786,268 836,348 874,344" fill="none" stroke="#9AA7C2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+  <polyline points="874,344 912,268" fill="none" stroke="#4ADE80" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+  <polyline points="912,268 952,320" fill="none" stroke="#9AA7C2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+  <!-- Toques no teto -->
+  <circle cx="786" cy="268" r="11" fill="none" stroke="#FBBF24" stroke-width="2.5" opacity="0.65"></circle>
+  <circle cx="786" cy="268" r="5" fill="#FBBF24"></circle>
+  <circle cx="912" cy="268" r="11" fill="none" stroke="#FBBF24" stroke-width="2.5" opacity="0.65"></circle>
+  <circle cx="912" cy="268" r="5" fill="#FBBF24"></circle>
+
+  <!-- Rompimento e sustentação acima do teto após a trava -->
+  <polyline points="952,320 996,244 1036,192 1088,184" fill="none" stroke="#4ADE80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></polyline>
+  <circle cx="952" cy="320" r="10" fill="#4A8DF8" stroke="#06090F" stroke-width="3"></circle>
+  <text x="952" y="352" text-anchor="middle" font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="13" font-weight="700" fill="#8FBBFF">TRAVAS</text>
+  <circle cx="1088" cy="184" r="7" fill="#4ADE80" stroke="#06090F" stroke-width="3"></circle>
+
+  <text x="1092" y="428" text-anchor="end" font-family="Manrope, &#39;Trebuchet MS&#39;, sans-serif" font-size="14" font-weight="600" fill="#7C8AA6">Dia 0 · Hora H · Dia 7 · 90 dias</text>
+
+  <!-- Rodapé da marca -->
+  <rect x="76" y="494" width="1048" height="1" fill="#1E2C4E"></rect>
+  <rect x="76" y="524" width="52" height="52" rx="14" fill="#1E4FD8" fill-opacity="0.18" stroke="#4A8DF8" stroke-opacity="0.45"></rect>
+  <text x="102" y="558" text-anchor="middle" font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="21" font-weight="700" fill="#8FBBFF">MT</text>
+  <text x="146" y="558" font-family="Sora, &#39;Trebuchet MS&#39;, sans-serif" font-size="24" font-weight="700" letter-spacing="3.2" fill="#E8EDF7">DLT ACADEMY</text>
+  <text x="1124" y="558" text-anchor="end" font-family="Manrope, &#39;Trebuchet MS&#39;, sans-serif" font-size="20" font-weight="600" fill="#7C8AA6">dlt.academy/produtos/mapa-do-seu-teto/</text>
+</svg>

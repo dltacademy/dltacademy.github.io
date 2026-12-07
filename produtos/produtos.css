@@ -222,6 +222,12 @@
 .sp-barra-fixa p { margin: 0; font-size: 0.875rem; color: var(--text-dim); }
 .sp-barra-fixa p strong { color: var(--text); font-family: var(--font-head); font-size: 1.125rem; display: block; font-variant-numeric: tabular-nums; }
 .sp-barra-fixa .sp-cta { padding: 12px 18px; min-height: 48px; font-size: 0.9375rem; box-shadow: none; white-space: nowrap; }
+/* Em 320–380 px, textos de botão maiores ("Quero o relatório do meu caso") quebram em duas linhas em vez de vazar a tela. */
+@media (max-width: 380px) {
+  .sp-barra-fixa { gap: 10px; padding-left: 12px; padding-right: 12px; }
+  .sp-barra-fixa p { flex-shrink: 0; }
+  .sp-barra-fixa .sp-cta { white-space: normal; text-align: center; line-height: 1.25; padding: 8px 14px; min-width: 0; }
+}
 
 /* ---- responsivo ---------------------------------------------- */
 @media (max-width: 860px) {
@@ -305,6 +311,27 @@
 .sp-graf-selo-queda { color: #fca5a5; background: rgba(248,113,113,.12); border: 1px solid rgba(248,113,113,.34); }
 .sp-graf-palco { margin: 16px 0 14px; padding: 10px 10px 6px; border-radius: 14px; background: rgba(6,9,15,.72); border: 1px solid rgba(30,44,78,.88); }
 .sp-graf-svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Gráfico de barras com duas versões (06/12/2026): a larga e a estreita, só no celular, para o texto do SVG
+   não encolher abaixo de ~12 px numa tela de 320 a 600 px. Só uma fica visível (a outra sai da árvore de acessibilidade). */
+.sp-graf-svg-estreito { display: none; }
+@media (max-width: 600px) {
+  .sp-graf-svg.sp-graf-svg-largo { display: none; }
+  .sp-graf-svg.sp-graf-svg-estreito { display: block; }
+}
+.sp-graf-svg-estreito .sp-df-rot, .sp-graf-svg-estreito .sp-df-val { font-size: 13px; }
+.sp-graf-svg-estreito .sp-df-corte-rot, .sp-graf-svg-estreito .sp-df-excesso-rot { font-size: 12.5px; text-anchor: start; }
+.sp-graf-svg-estreito .sp-cq-total { font-size: 13px; }
+/* Blindagem do Mapa no celular: números nos pontos e legenda embaixo; as duas curvas ganham fonte maior (os rótulos cabem). */
+.sp-graf-svg-estreito .sp-graf-nota { font-size: 13px; }
+.sp-graf-svg-estreito .sp-graf-nota-num { font-size: 15px; font-weight: 800; }
+.sp-graf-svg-estreito .sp-graf-nota-leg { text-anchor: start; }
+.sp-graf-svg-estreito .sp-graf-nota-fantasma { font-size: 12px; }
+.sp-graf-svg-estreito .sp-graf-teto-rotulo, .sp-graf-svg-estreito .sp-graf-piso-rotulo, .sp-graf-svg-estreito .sp-graf-eixo-txt { font-size: 12px; }
+@media (max-width: 600px) {
+  [data-teto-graficos] .sp-graf-nota { font-size: 14px; }
+  [data-teto-graficos] .sp-graf-eixo-txt { font-size: 13.5px; }
+  [data-teto-graficos] .sp-graf-teto-rotulo { font-size: 13px; }
+}
 .sp-graf-linha-ref { stroke: rgba(154,167,194,.14); stroke-width: 1; stroke-dasharray: 4 7; }
 .sp-graf-linha-base { stroke: rgba(154,167,194,.24); stroke-width: 1; }
 .sp-graf-faixa-teto { fill: rgba(251,191,36,.06); }
@@ -499,6 +526,32 @@
 }
 @keyframes sp-df-cresce { from { transform: scaleX(0); opacity: .25; } to { transform: scaleX(1); opacity: 1; } }
 @keyframes sp-df-aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- A Carteira Aguenta?: o teste de queda em código (06/12/2026) ----
+   Reaproveita trilho, barras e rótulos do gráfico do Decisão Fria; só a
+   ordem da animação e o total são próprios. Sem JS ou com movimento
+   reduzido, fica o estado final. */
+.sp-cq-queda { margin-top: 22px; }
+.sp-cq-queda .sp-graf-palco { padding: 14px 12px 10px; }
+.sp-cq-linha { stroke: rgba(154,167,194,.3); stroke-width: 1; }
+.sp-cq-total { font-family: var(--font-head); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.sp-cq-total-fica { fill: #86efac; }
+.sp-cq-total-cai { fill: #fca5a5; text-anchor: end; }
+@media (prefers-reduced-motion: no-preference) {
+  .sp-cq-queda[data-graf-pronto]:not(.tocando) .sp-df-barra,
+  .sp-cq-queda[data-graf-pronto]:not(.tocando) .sp-df-barra-excesso,
+  .sp-cq-queda[data-graf-pronto]:not(.tocando) .sp-cq-v2,
+  .sp-cq-queda[data-graf-pronto]:not(.tocando) .sp-cq-v3,
+  .sp-cq-queda[data-graf-pronto]:not(.tocando) .sp-cq-total { opacity: 0; }
+  .sp-cq-queda.tocando .sp-cq-b1 { animation: sp-df-cresce .72s cubic-bezier(.22,1,.36,1) .15s both; }
+  .sp-cq-queda.tocando .sp-cq-b2 { animation: sp-df-cresce .72s cubic-bezier(.22,1,.36,1) .75s both; }
+  .sp-cq-queda.tocando .sp-cq-c2,
+  .sp-cq-queda.tocando .sp-cq-v2 { animation: sp-df-aparece .5s ease-out 1.4s both; }
+  .sp-cq-queda.tocando .sp-cq-b3 { animation: sp-df-cresce .72s cubic-bezier(.22,1,.36,1) 1.9s both; }
+  .sp-cq-queda.tocando .sp-cq-c3,
+  .sp-cq-queda.tocando .sp-cq-v3 { animation: sp-df-aparece .5s ease-out 2.55s both; }
+  .sp-cq-queda.tocando .sp-cq-total { animation: sp-df-aparece .55s ease-out 3.2s both; }
+}
 
 .sp-funil-ponte { margin: 22px 0 0; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border); background: rgba(14,33,72,.22); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; }
 .sp-funil-ponte p { margin: 4px 0 0; color: var(--text-dim); font-size: 0.9375rem; line-height: 1.55; max-width: 600px; }

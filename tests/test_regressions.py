@@ -77,6 +77,17 @@ class RegressionGuards(unittest.TestCase):
             with self.subTest(fragment=fragment):
                 self.assertNotIn(fragment, html, "dado de comprovante (cartão, hash ou ID) no texto público")
 
+    def test_bar_charts_with_text_have_a_narrow_version_for_phones(self) -> None:
+        # Os gráficos largos das páginas de venda (viewBox de 640: barras do Decisão Fria e da
+        # Carteira, blindagem do Mapa) saíram com texto de ~5 px num celular de 390 px. Cada um
+        # precisa da versão estreita, que só aparece no celular.
+        for path in html_pages():
+            html = path.read_text(encoding="utf-8")
+            for figura in re.findall(r"<figure[^>]*data-(?:df-limites|carteira-queda|teto-blindagem)[^>]*>.*?</figure>", html, re.DOTALL):
+                with self.subTest(page=path.relative_to(ROOT).as_posix()):
+                    self.assertEqual(1, figura.count("sp-graf-svg-largo"))
+                    self.assertEqual(1, figura.count("sp-graf-svg-estreito"))
+
     def test_guides_and_articles_do_not_repeat_the_global_disclosure(self) -> None:
         pages = [*(ROOT / "guias").glob("*/index.html"), *(ROOT / "blog").glob("*/index.html")]
         for page in pages:
