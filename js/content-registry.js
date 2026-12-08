@@ -285,8 +285,8 @@ const CONTENT = [
   {
     "id": "article-cashback-indicacao-binance",
     "type": "article",
-    "title": "Código de indicação da Binance: o que o cashback devolve",
-    "description": "O cashback é uma parte da taxa que muda de link para link. Veja o que a regra oficial diz sobre percentual e duração em spot e em futuros, e como conferir antes de abrir a conta.",
+    "title": "Código de indicação da Binance: cashback vitalício nas taxas",
+    "description": "O código de indicação devolve parte de cada taxa enquanto a sua conta existir. Veja por que o percentual muda de link para link e como conferir antes de abrir a conta.",
     "url": "/blog/cashback-indicacao-binance/",
     "tag": "Cashback e indicação",
     "publishedAt": "2026-09-29",
