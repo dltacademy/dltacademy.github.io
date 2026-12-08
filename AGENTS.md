@@ -60,6 +60,7 @@ uma melhoria real de texto ou de experiência, o gate está errado: corrija o ga
 - CSP permanece restritiva e não recebe JavaScript inline;
 - links externos usam `noopener noreferrer` e `referrerpolicy="no-referrer"`;
 - registry, sitemap, canonical, OG e `CLAIMS.md` mudam no mesmo PR quando aplicáveis;
+- mudou o registry, rode `python3 scripts/listas_estaticas.py`: ele reescreve os cartões de `/ferramentas/`, `/guias/` e `/blog/` no HTML, para o buscador e para quem está sem JavaScript (o teste reprova se ficar velho); a URL nova no sitemap leva `lastmod`;
 - zero referência ao vault, a notas privadas ou a caminhos internos.
 
 ## Verificação
