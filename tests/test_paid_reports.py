@@ -482,15 +482,16 @@ console.log(link.href);
     def test_pix_biografia_entregas_e_datas_alinhadas(self):
         # Datas atualizadas em 2026-11-26 para home, paginas de vendas e legais.
         datas_por_arquivo = {
-            "index.html": "2026-11-26",
+            "index.html": "2027-01-01",
             "termos/index.html": "2026-11-27",
             "privacidade/index.html": "2026-11-29",
             "js/paid-reports.js": None,
             "produtos/decisao-fria/index.html": "2026-12-06",
             "produtos/carteira-aguenta/index.html": "2026-12-06",
-            "produtos/mapa-do-seu-teto/index.html": "2026-12-06",
-            "produtos/mapa-do-seu-teto-vsl/index.html": "2026-11-29",
-            "produtos/mapa-do-seu-teto-video/index.html": "2026-11-29",
+            "produtos/mapa-do-seu-teto/index.html": "2027-01-01",
+            "produtos/mapa-do-seu-teto-vsl/index.html": "2027-01-01",
+            "produtos/mapa-do-seu-teto-video/index.html": "2027-01-01",
+            "produtos/mapa-do-seu-teto-historia/index.html": "2027-01-01",
         }
         for rel, expected_date in datas_por_arquivo.items():
             with self.subTest(arquivo=rel):
@@ -741,7 +742,7 @@ console.log(JSON.stringify({{ normal: rodar(false), reduzido: rodar(true) }}));
         self.assertIn('href="/produtos/decisao-fria/"', mapa_html)
         self.assertIn('href="/produtos/mapa-do-seu-teto/"', html)
         self.assertIn("por que o crescimento trava ou devolve?", home_html)
-        self.assertIn("(R$ 47 e R$ 97)", home_html)
+        self.assertIn("(R$ 47 e R$ 148)", home_html)
 
     def test_calculadora_pico_media_do_mapa_do_teto(self):
         html = (self.root / "produtos/mapa-do-seu-teto/index.html").read_text(encoding="utf-8")
@@ -943,6 +944,33 @@ console.log(JSON.stringify({{ estadoVazio, estadoIgual, estadoGap, bloqueouSubmi
         pagina = (self.root / "produtos/decisao-fria/index.html").read_text(encoding="utf-8")
         self.assertIn("art. 49", pagina)
         self.assertIn("casos de teste", pagina)
+
+    def test_mapa_no_preco_regular_de_2027(self):
+        """Depois de 01/01/2027 o Mapa custa R$ 148 em toda página que mostra preço. O R$ 97 só
+        sobra na nota de quem entrou no Ciclo de Virada (próximo ciclo pelo mesmo valor, como diz
+        o e-mail do Dia 90 do Worker) e nos blocos do aviso, que o aviso.js esconde desde a virada."""
+        nota = "Quem entrou no Ciclo de Virada (compra até 31/12/2026) faz o próximo ciclo pelos mesmos R$ 97"
+        for slug in ("mapa-do-seu-teto", "mapa-do-seu-teto-video", "mapa-do-seu-teto-vsl", "mapa-do-seu-teto-historia"):
+            html = (self.root / f"produtos/{slug}/index.html").read_text(encoding="utf-8")
+            with self.subTest(pagina=slug):
+                self.assertIn('data-preco="148"', html)
+                self.assertNotIn('data-preco="97"', html)
+                oferta = re.search(r"<section[^>]*data-oferta[^>]*>(.*?)</section>", html, re.S).group(1)
+                self.assertIn('<p class="sp-preco">R$ 148<small>', oferta)
+                self.assertIn(nota, oferta)
+                self.assertIn('href="mailto:contato@dlt.academy"', oferta)
+                self.assertNotIn("Preço travado", html)
+                self.assertIn('<strong>R$ 148</strong></p>', html.split("data-barra-fixa")[1].split("</div>")[0])
+                sem_aviso = re.sub(r'<section class="sp-aviso".*?</section>', "", html, flags=re.S)
+                sobras = re.findall(r"[^>]{0,50}(?:R\$ ?97|31/12|Ciclo de Virada)[^<]{0,50}", sem_aviso.replace(nota, ""))
+                self.assertEqual([], sobras)
+        home = (self.root / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<span class="product-price-num tnum">R$ 148</span>', home)
+        self.assertNotIn("R$ 97", home)
+        relatorios = (self.root / "js/paid-reports.js").read_text(encoding="utf-8")
+        self.assertIn('preco: "R$ 148"', relatorios)
+        self.assertNotIn("R$ 97", relatorios)
+        self.assertNotIn("R$ 97", (self.root / "js/portal.js").read_text(encoding="utf-8"))
 
     def test_variante_historia_do_mapa_abre_pela_origem_e_mede_a_parte(self):
         """A variante de teste para tráfego orgânico abre pela história do fundador (TF-HIST),
