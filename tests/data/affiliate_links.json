@@ -43,6 +43,12 @@
       "label": "Bybit",
       "pattern": "bybit\\.com/invite",
       "canonical": "https://www.bybit.com/invite?ref=O0YDQDM"
+    },
+    {
+      "id": "tripcom",
+      "label": "Trip.com",
+      "pattern": "trip\\.com/sale/w/4283/referee",
+      "canonical": "https://br.trip.com/sale/w/4283/referee.html?locale=pt-BR&referCode=SS9E15"
     }
   ]
 }
