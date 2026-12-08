@@ -283,6 +283,20 @@ const CONTENT = [
     "related": ["article-bybit-pay-vs-moreta-vietqr", "guide-abastecer-moreta-usdt"]
   },
   {
+    "id": "article-cashback-indicacao-binance",
+    "type": "article",
+    "title": "Código de indicação da Binance: cashback vitalício nas taxas",
+    "description": "O código de indicação devolve parte de cada taxa enquanto a sua conta existir. Veja por que o percentual muda de link para link e como conferir antes de abrir a conta.",
+    "url": "/blog/cashback-indicacao-binance/",
+    "tag": "Cashback e indicação",
+    "publishedAt": "2026-09-29",
+    "sit": ["taxas", "comecar"],
+    "mark": "CI",
+    "effort": "7 min de leitura",
+    "primaryNext": "guide-conta-binance",
+    "related": ["guide-binance-futuros"]
+  },
+  {
     "id": "article-arq-saques-exterior",
     "type": "article",
     "title": "ARQ Global para saques: custos reais contra Wise e Revolut",
