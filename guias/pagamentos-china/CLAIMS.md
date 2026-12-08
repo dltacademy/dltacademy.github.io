@@ -72,3 +72,4 @@ As fontes públicas ficam todas na seção "Fontes e escopo", no fim do guia. Es
 - Break-even ARQ Premium: 500 + (6,99 − 5) ÷ 0,005 ≈ US$ 898/mês; Prestige: 500 + (19,99 − 10) ÷ 0,005 ≈ US$ 2.498/mês.
 
 Se os comprovantes pendentes do Alipay (ether.fi e ARQ) liquidarem com outro valor, atualizar a tabela e esta seção.
+| Trip.com: convite de boas-vindas com o código SS9E15 dá até R$ 300 em cupons para voos e hotéis (conta nova; o código é obrigatório no cadastro) | texto oficial do programa de indicação, enviado pelo autor em 08/12/2026; link de convite abre (200) | 08/01/2027 |
