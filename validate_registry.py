@@ -35,6 +35,7 @@ INSTITUTIONAL_URLS = {
     "https://dlt.academy/produtos/carteira-aguenta/",
     "https://dlt.academy/produtos/mapa-do-seu-teto/",
     "https://dlt.academy/comunidade/",
+    "https://dlt.academy/comecar/",
 }
 ID_PATTERN = re.compile(r"^[a-z0-9-]+$")
 MARK_PATTERN = re.compile(r"^[A-Z0-9]{1,2}$")
